@@ -32,7 +32,8 @@ const termsOf = (v: number) => PLACES.filter((p) => (v & p) !== 0);
 function readZiel(props?: Record<string, unknown>): number | null {
   const raw = props?.ziel;
   const v = typeof raw === 'string' && /^\d{1,3}$/.test(raw.trim()) ? Number(raw) : raw;
-  return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 255 ? v : null;
+  // 0 wäre sofort gelöst (alle Bits starten aus), deshalb erst ab 1
+  return typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 255 ? v : null;
 }
 
 /** Zufallszahl 1–255, die keiner der übergebenen Zahlen entspricht */

@@ -176,7 +176,7 @@ function ExploreRing() {
                 mark(f.id);
               }}
               aria-pressed={isActive}
-              aria-label={`${f.en} – ${f.de}`}
+              aria-label={`${f.letter} ${f.word}: ${f.en} – ${f.de}`}
               className={cn(
                 'absolute flex size-[22%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-2xl border text-center transition-all duration-200',
                 isActive
@@ -454,7 +454,7 @@ function SwotView({ focus }: { focus: boolean }) {
         disabled={focus}
         onClick={() => setSel({ kind: 'f', id: f.id })}
         aria-pressed={on}
-        aria-label={`${f.en}: Chance und Risiko anzeigen`}
+        aria-label={`${f.letter} – ${f.en}: Chance und Risiko anzeigen`}
         className={cn(
           'flex size-9 items-center justify-center rounded-lg border text-sm font-bold transition-all sm:size-10',
           on

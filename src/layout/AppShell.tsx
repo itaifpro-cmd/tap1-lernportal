@@ -64,12 +64,13 @@ function Sidebar() {
   const setTheme = useSettings((s) => s.setTheme);
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-border bg-surface px-4 py-5 lg:flex">
-      <NavLink to="/" className="mb-7 flex items-center gap-3 px-2" aria-label="Zur Startseite">
+      <NavLink to="/" className="mb-7 flex items-center gap-3 px-2">
         <Logo className="size-9" />
         <div className="leading-tight">
           <div className="font-semibold tracking-tight">AP1 Lernportal</div>
           <div className="text-xs text-fg-muted">Fachinformatik · Teil 1</div>
         </div>
+        <span className="sr-only">, zur Startseite</span>
       </NavLink>
       <nav aria-label="Hauptnavigation" className="flex flex-col gap-1">
         {NAV.map((n) => (
@@ -102,9 +103,10 @@ function MobileTopBar() {
   const c = useCountdown();
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-surface/85 px-4 backdrop-blur-md lg:hidden">
-      <NavLink to="/" className="flex items-center gap-2.5" aria-label="Zur Startseite">
+      <NavLink to="/" className="flex items-center gap-2.5">
         <Logo className="size-8" />
         <span className="font-semibold tracking-tight">AP1 Lernportal</span>
+        <span className="sr-only">, zur Startseite</span>
       </NavLink>
       <span className="ml-auto rounded-full bg-surface-2 px-2.5 py-1 text-xs font-medium text-fg-muted tabular-nums">
         {c.days >= 0 ? `${c.days} Tage` : 'vorbei'}

@@ -429,7 +429,8 @@ function Mnemonic({ phrase, parts, note }: { phrase: string; parts: MnemonicPart
               onClick={() => toggle(s.part!)}
               aria-expanded={open.has(s.part)}
               className={cn(
-                'rounded-md px-1 py-0.5 font-semibold underline decoration-part/50 decoration-2 underline-offset-4 transition-colors hover:bg-part-soft',
+                // -mx-1 gleicht das Padding aus: kein sichtbarer Abstand vor Satzzeichen („Economy ,“)
+                '-mx-1 rounded-md px-1 py-0.5 font-semibold underline decoration-part/50 decoration-2 underline-offset-4 transition-colors hover:bg-part-soft',
                 open.has(s.part) && 'bg-part-soft',
               )}
             >

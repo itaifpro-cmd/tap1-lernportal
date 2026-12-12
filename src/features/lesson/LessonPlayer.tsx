@@ -198,7 +198,7 @@ function Lesson({ entry }: { entry: SubtopicEntry }) {
 
       <footer className="sticky bottom-0 z-20 border-t border-border bg-bg/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-3 px-4 sm:px-6">
-          <Button variant="ghost" icon={ArrowLeft} onClick={prev} disabled={index === 0} aria-label="Vorherige Folie">
+          <Button variant="ghost" icon={ArrowLeft} onClick={prev} disabled={index === 0} aria-label="Zurück zur vorherigen Folie">
             <span className="hidden sm:inline">Zurück</span>
           </Button>
           <span className="hidden items-center gap-1.5 text-xs text-fg-subtle md:flex">
@@ -213,7 +213,7 @@ function Lesson({ entry }: { entry: SubtopicEntry }) {
             iconRight={last ? Check : ArrowRight}
             onClick={next}
             className="min-w-32"
-            aria-label={last ? 'Lektion abschließen' : 'Nächste Folie'}
+            aria-label={last ? 'Lektion abschließen' : 'Weiter zur nächsten Folie'}
           >
             {last ? 'Abschließen' : 'Weiter'}
           </Button>

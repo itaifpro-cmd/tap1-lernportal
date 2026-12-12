@@ -198,7 +198,7 @@ function PlanView({ config, plan, status, today }: NonNullable<ReturnType<typeof
       />
 
       {/* Status */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
         <Card className="p-5 sm:p-6 lg:col-span-2">
           <div className="flex items-start gap-4">
             <span className={cn('flex size-11 shrink-0 items-center justify-center rounded-2xl', STATUS_TONE[info.tone])}>

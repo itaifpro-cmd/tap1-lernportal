@@ -1,0 +1,12 @@
+node_modules
+dist
+dev-dist
+coverage
+.firebase
+*.local
+.env*
+!.env.example
+.DS_Store
+test-results
+playwright-report
+.vite

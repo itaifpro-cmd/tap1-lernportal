@@ -168,14 +168,3 @@ export function detectPeriods(events: IcsEvent[], from: ISODate, to: ISODate): D
   return out.sort((a, b) => (a.from < b.from ? -1 : 1));
 }
 
-export function downloadText(filename: string, text: string, mime = 'text/calendar') {
-  const blob = new Blob([text], { type: `${mime};charset=utf-8` });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}

@@ -31,7 +31,7 @@ import { usePlanStore } from '@/stores/plan';
 import { toast } from '@/stores/toast';
 import { addDaysISO, fmt, todayISO } from '@/lib/dates';
 import { cn } from '@/lib/cn';
-import { downloadText } from '@/features/plan/ics';
+import { SAVE_FAILED, saveFile } from '@/lib/download';
 import { buildBackup, parseBackup, summarizeBackup, type Backup } from '@/lib/backup';
 
 export function SettingsPage() {
@@ -213,8 +213,11 @@ function DataSection() {
       { theme: st.theme, learnMode: st.learnMode, motion: st.motion, showPlaceholderHints: st.showPlaceholderHints, examDate: st.examDate },
       usePlanStore.getState().config,
     );
-    downloadText(`ap1-lernstand-${todayISO()}.json`, JSON.stringify(backup, null, 2), 'application/json');
-    toast({ title: 'Sicherung heruntergeladen', text: 'Bewahre die Datei gut auf – sie enthält deinen ganzen Lernstand.', tone: 'success' });
+    void saveFile(`ap1-lernstand-${todayISO()}.json`, JSON.stringify(backup, null, 2), 'application/json').then((r) =>
+      r === 'saved'
+        ? toast({ title: 'Sicherung heruntergeladen', text: 'Bewahre die Datei gut auf – sie enthält deinen ganzen Lernstand.', tone: 'success' })
+        : toast({ ...SAVE_FAILED[r], tone: 'warning' }),
+    );
   };
 
   const onFile = async (f: File | undefined) => {

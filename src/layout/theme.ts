@@ -3,6 +3,12 @@ import { useSettings } from '@/stores/settings';
 
 const mq = () => window.matchMedia('(prefers-color-scheme: dark)');
 
+/** Als Claude-Artefakt setzt die umgebende App data-theme="dark" | "light" am <html>. */
+const hostTheme = () => {
+  const t = document.documentElement.dataset.theme;
+  return t === 'dark' || t === 'light' ? t : null;
+};
+
 /** Wendet Hell/Dunkel und Bewegungs-Einstellungen auf <html> an. */
 export function useApplyTheme() {
   const theme = useSettings((s) => s.theme);
@@ -11,7 +17,8 @@ export function useApplyTheme() {
   useEffect(() => {
     const media = mq();
     const apply = () => {
-      const dark = theme === 'dark' || (theme === 'system' && media.matches);
+      const host = hostTheme();
+      const dark = theme === 'dark' || (theme === 'system' && (host ? host === 'dark' : media.matches));
       const root = document.documentElement;
       root.classList.toggle('dark', dark);
       root.style.colorScheme = dark ? 'dark' : 'light';
@@ -22,7 +29,12 @@ export function useApplyTheme() {
     };
     apply();
     media.addEventListener('change', apply);
-    return () => media.removeEventListener('change', apply);
+    const observer = new MutationObserver(apply);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => {
+      media.removeEventListener('change', apply);
+      observer.disconnect();
+    };
   }, [theme]);
 
   useEffect(() => {

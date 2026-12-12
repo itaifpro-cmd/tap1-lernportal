@@ -10,6 +10,7 @@
  */
 import { create } from 'zustand';
 import { del, get, set } from 'idb-keyval';
+import { IS_ARTIFACT } from '@/lib/env';
 
 /* ---------- Dateinamen verstehen ---------- */
 
@@ -147,6 +148,7 @@ type PickerWindow = Window & {
 };
 
 export function supportsFolderLink(): boolean {
+  if (IS_ARTIFACT) return false; // im abgeschotteten Rahmen verweigert der Browser den Ordner-Dialog
   return typeof window !== 'undefined' && typeof (window as PickerWindow).showDirectoryPicker === 'function';
 }
 

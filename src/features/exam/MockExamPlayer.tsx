@@ -47,6 +47,16 @@ interface Draft {
 
 const draftKey = (id: string) => `ap1:exam-draft:${id}`;
 
+/** localStorage kann fehlen oder werfen (privates Fenster, abgeschotteter Rahmen) – dann ohne Entwurf weiter */
+function storeDraft(id: string, draft: Draft | null) {
+  try {
+    if (draft) localStorage.setItem(draftKey(id), JSON.stringify(draft));
+    else localStorage.removeItem(draftKey(id));
+  } catch {
+    /* ohne Speicher geht nur der Entwurf verloren */
+  }
+}
+
 function loadDraft(id: string): Draft | null {
   try {
     const raw = localStorage.getItem(draftKey(id));
@@ -99,14 +109,14 @@ function ExamFlow({ exam }: { exam: MockExam }) {
   const addExamAttempt = useProgress((s) => s.addExamAttempt);
 
   useEffect(() => {
-    if (draft) localStorage.setItem(draftKey(exam.id), JSON.stringify(draft));
+    if (draft) storeDraft(exam.id, draft);
   }, [draft, exam.id]);
 
   const start = (timed: boolean) =>
     setDraft({ examId: exam.id, startedAt: Date.now(), timed, phase: 'running', answers: {}, scores: {}, task: 0 });
 
   const discard = () => {
-    localStorage.removeItem(draftKey(exam.id));
+    storeDraft(exam.id, null);
     setDraft(null);
   };
 
@@ -142,7 +152,7 @@ function ExamFlow({ exam }: { exam: MockExam }) {
         const durationSec = Math.round(((draft.submittedAt ?? Date.now()) - draft.startedAt) / 1000);
         const res = { points, max: examMax(exam), perTask, durationSec };
         addExamAttempt({ examId: exam.id, ...res });
-        localStorage.removeItem(draftKey(exam.id));
+        storeDraft(exam.id, null);
         setDraft(null);
         setFinished(res);
         if (gradeFor(points, res.max).grade <= 4) celebrate();

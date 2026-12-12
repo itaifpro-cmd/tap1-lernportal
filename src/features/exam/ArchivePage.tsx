@@ -24,6 +24,7 @@ import { cn } from '@/lib/cn';
 import { Breadcrumbs } from '@/features/learn/shared';
 import { KIND_LABEL, findSolution, formatBytes, supportsFolderLink, useArchive, type ArchiveFile } from './archive';
 import { GradeChip, formatPoints } from './shared';
+import { IS_ARTIFACT } from '@/lib/env';
 
 type Filter = 'ap1' | 'alle';
 
@@ -160,8 +161,9 @@ export function ArchivePage() {
               </>
             ) : (
               <p className="mt-4 flex-1 text-sm text-fg-muted">
-                Dein Browser unterstützt das Verknüpfen von Ordnern nicht. Das geht in Chrome, Edge, Brave oder Opera
-                am Computer. Nutze alternativ „Dateien öffnen“.
+                {IS_ARTIFACT
+                  ? 'In dieser Vorschau geht das Verknüpfen von Ordnern nicht. In der fertigen App klappt es in Chrome, Edge, Brave oder Opera am Computer.'
+                  : 'Dein Browser unterstützt das Verknüpfen von Ordnern nicht. Das geht in Chrome, Edge, Brave oder Opera am Computer. Nutze alternativ „Dateien öffnen“.'}
               </p>
             )}
           </Card>

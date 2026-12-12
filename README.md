@@ -40,6 +40,7 @@ npm run dev        # http://localhost:5173
 | `npm test` | Alle Tests (Inhalte, Lernplan, Lernkarten, Archiv, Rechentrainer, Sicherung) |
 | `npm run inhalte` | Inhalte prüfen und Statusübersicht anzeigen |
 | `npm run deploy` | Build und Firebase Hosting |
+| `npm run build:artifact` | Vorschau-Build nach `dist-artifact/`, zum Testen als Claude-Artefakt (siehe unten) |
 
 ## Datenschutz: lokal zuerst
 
@@ -66,6 +67,17 @@ npm run dev        # http://localhost:5173
 
 `firebase.json` leitet alle Pfade auf `index.html` um (Single-Page-App), cacht die Assets lange und
 setzt Sicherheits-Header.
+
+## Vorschau als Claude-Artefakt
+
+Zum schnellen Testen am Handy baut `npm run build:artifact` eine Fassung für den Artefakt-Viewer
+(Modus `artifact`, siehe `vite.config.ts` und `src/lib/env.ts`). Unterschiede zur echten App:
+
+- Kein Service Worker, keine Installation, kein Offline-Betrieb.
+- Die Navigation läuft im Speicher. Die Adresse bleibt gleich, Neuladen führt zur Startseite.
+- Sicherung und Kalender-Export laufen über den Download-Dialog des Viewers (`src/lib/download.ts`).
+- Ordner verknüpfen und PDFs anzeigen gehen dort nicht. Bilder lassen sich einzeln öffnen.
+- Ob der Lernstand erhalten bleibt, hängt vom Viewer ab. Zum echten Lernen die gehostete App nehmen.
 
 ## Technik
 

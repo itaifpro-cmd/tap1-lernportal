@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { createBrowserRouter, RouterProvider } from 'react-router';
+import { createBrowserRouter, createMemoryRouter, RouterProvider, type RouteObject } from 'react-router';
 import { MotionConfig } from 'motion/react';
 import { AppShell, FocusShell } from '@/layout/AppShell';
 import { useApplyTheme } from '@/layout/theme';
@@ -7,6 +7,7 @@ import { useSettings } from '@/stores/settings';
 import { Toaster } from '@/components/Toaster';
 import { ConfettiLayer } from '@/components/Confetti';
 import { RouteError } from '@/features/info/RouteError';
+import { IS_ARTIFACT } from '@/lib/env';
 
 const page = <T extends Record<string, React.ComponentType>>(loader: () => Promise<T>, name: keyof T) =>
   lazy(() => loader().then((m) => ({ default: m[name] as React.ComponentType })));
@@ -34,7 +35,7 @@ const DidaktikPage = page(() => import('@/features/info/DidaktikPage'), 'Didakti
 const DiagramGalleryPage = page(() => import('@/features/info/DiagramGalleryPage'), 'DiagramGalleryPage');
 const NotFound = page(() => import('@/features/info/NotFound'), 'NotFound');
 
-const router = createBrowserRouter([
+const routes: RouteObject[] = [
   {
     element: <AppShell />,
     errorElement: <RouteError />,
@@ -69,7 +70,10 @@ const router = createBrowserRouter([
       { path: 'plan/einrichten', element: <PlanWizard /> },
     ],
   },
-]);
+];
+
+// Im Artefakt gibt es keine eigene Adresszeile: Navigation bleibt im Speicher.
+const router = IS_ARTIFACT ? createMemoryRouter(routes) : createBrowserRouter(routes);
 
 export function App() {
   useApplyTheme();

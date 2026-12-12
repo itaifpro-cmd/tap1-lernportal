@@ -39,7 +39,8 @@ import {
 } from '@/lib/planner';
 import { describeItem, nextPlannedItem, plannerUnits, usePlan } from './usePlan';
 import { RoleBadge, TodayCard } from './TodayCard';
-import { downloadText, planToIcs } from './ics';
+import { planToIcs } from './ics';
+import { SAVE_FAILED, saveFile } from '@/lib/download';
 import {
   DAY_TYPE_ICON,
   PlanItemRow,
@@ -162,8 +163,11 @@ function PlanView({ config, plan, status, today }: NonNullable<ReturnType<typeof
         description: `${lines.join('\n')}\n\nDer Plan im Lernportal passt sich deinem Fortschritt an. Nach größeren Änderungen einfach neu exportieren.`,
       };
     });
-    downloadText(`ap1-lernplan-${today}.ics`, text);
-    toast({ title: 'Kalenderdatei erstellt', text: 'Importiere sie in Google Kalender, Outlook oder Apple Kalender.', tone: 'success' });
+    void saveFile(`ap1-lernplan-${today}.ics`, text, 'text/calendar').then((r) =>
+      r === 'saved'
+        ? toast({ title: 'Kalenderdatei erstellt', text: 'Importiere sie in Google Kalender, Outlook oder Apple Kalender.', tone: 'success' })
+        : toast({ ...SAVE_FAILED[r], tone: 'warning' }),
+    );
   };
 
   const todayDay = plan.days.find((d) => d.date === today);

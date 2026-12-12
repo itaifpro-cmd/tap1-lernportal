@@ -9,6 +9,7 @@ import { useProgress } from '@/stores/progress';
 import { toast } from '@/stores/toast';
 import { cn } from '@/lib/cn';
 import { KIND_LABEL, findSolution, useArchive, type ArchiveFile } from './archive';
+import { IS_ARTIFACT } from '@/lib/env';
 
 /** Zeigt eine Prüfung aus dem lokalen Archiv – optional mit Prüfungs-Uhr, Lösung daneben und Punktevergabe. */
 export function ArchiveViewer() {
@@ -114,7 +115,7 @@ function Viewer({ file, solution, examMode }: { file: ArchiveFile; solution?: Ar
                 <span className="max-sm:hidden">Lösung</span>
               </Button>
             )}
-            {url && (
+            {url && !IS_ARTIFACT && (
               <a
                 href={url}
                 target="_blank"
@@ -180,6 +181,13 @@ function Pane({ url, file, className }: { url?: string; file: ArchiveFile; class
       ) : file.type.startsWith('image/') ? (
         <div className="h-full overflow-auto p-4">
           <img src={url} alt={file.name} className="mx-auto max-w-full rounded-lg shadow-card" />
+        </div>
+      ) : IS_ARTIFACT ? (
+        <div className="flex h-full items-center justify-center p-6 text-center">
+          <p className="max-w-xs text-sm text-fg-muted">
+            In dieser Vorschau lassen sich PDFs nicht anzeigen. In der fertigen App öffnet sich die Prüfung hier direkt.
+            Bilder (JPG, PNG) gehen schon jetzt.
+          </p>
         </div>
       ) : pdfInline ? (
         <iframe src={url} title={file.name} className="size-full border-0" />

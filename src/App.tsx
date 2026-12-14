@@ -33,6 +33,7 @@ const PlanWizard = page(() => import('@/features/plan/PlanWizard'), 'PlanWizard'
 const SettingsPage = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage');
 const DidaktikPage = page(() => import('@/features/info/DidaktikPage'), 'DidaktikPage');
 const DiagramGalleryPage = page(() => import('@/features/info/DiagramGalleryPage'), 'DiagramGalleryPage');
+const IllustrationGalleryPage = page(() => import('@/features/info/IllustrationGalleryPage'), 'IllustrationGalleryPage');
 const NotFound = page(() => import('@/features/info/NotFound'), 'NotFound');
 
 const routes: RouteObject[] = [
@@ -52,6 +53,7 @@ const routes: RouteObject[] = [
       { path: 'einstellungen', element: <SettingsPage /> },
       { path: 'so-lernst-du', element: <DidaktikPage /> },
       { path: 'diagramme', element: <DiagramGalleryPage /> },
+      { path: 'illustrationen', element: <IllustrationGalleryPage /> },
       { path: '*', element: <NotFound /> },
     ],
   },

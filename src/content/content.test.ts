@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ALL_SUBTOPICS, MOCK_EXAMS, PARTS } from './index';
 import type { Block, Question } from './types';
 import { hasAnyContent } from './units';
+import { isIllustration, partIllustration, topicIllustration } from '@/illustrations/registry';
 
 const DIAGRAMS = ['pestle', 'osi', 'bit-schalter', 'subnetz', 'cia', 'pdca', 'backup-arten'];
 
@@ -99,6 +100,19 @@ describe('Inhalte', () => {
         }),
       );
     }
+  });
+
+  it('verweist nur auf vorhandene Illustrationen', () => {
+    for (const p of PARTS) {
+      if (p.illustration) expect(isIllustration(p.illustration), `${p.id}: unbekannte Illustration ${p.illustration}`).toBe(true);
+      expect(partIllustration(p), `${p.id}: Teil ohne eigene Illustration`).not.toBe('thema');
+      for (const t of p.topics) {
+        if (t.illustration) expect(isIllustration(t.illustration), `${t.id}: unbekannte Illustration ${t.illustration}`).toBe(true);
+      }
+    }
+    // Neue Themen ohne eigene Illustration zeigen ein Buch. Das ist erlaubt, wird aber gemeldet.
+    const ohne = PARTS.flatMap((p) => p.topics).filter((t) => topicIllustration(t) === 'thema');
+    if (ohne.length) console.log(`Themen ohne eigene Illustration (zeigen ein Buch): ${ohne.map((t) => t.id).join(', ')}`);
   });
 
   it('Inhaltsstatus (Übersicht)', () => {

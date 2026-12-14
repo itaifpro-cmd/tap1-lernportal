@@ -282,22 +282,28 @@ export function PageHeader({
   subtitle,
   kicker,
   actions,
+  illustration,
   className,
 }: {
   title: ReactNode;
   subtitle?: ReactNode;
   kicker?: ReactNode;
   actions?: ReactNode;
+  /** Illustration rechts neben dem Titel */
+  illustration?: ReactNode;
   className?: string;
 }) {
   return (
-    <header className={cn('mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between', className)}>
-      <div className="min-w-0">
-        {kicker && <div className="mb-1.5 text-sm font-medium text-fg-muted">{kicker}</div>}
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
-        {subtitle && <p className="mt-2 max-w-2xl text-fg-muted">{subtitle}</p>}
+    <header className={cn('mb-6 flex items-start gap-4 sm:mb-8 sm:items-center sm:gap-8', className)}>
+      <div className="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          {kicker && <div className="mb-1.5 text-sm font-medium text-fg-muted">{kicker}</div>}
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
+          {subtitle && <p className="mt-2 max-w-2xl text-fg-muted">{subtitle}</p>}
+        </div>
+        {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
       </div>
-      {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
+      {illustration && <div className="-my-2 shrink-0 sm:-my-4">{illustration}</div>}
     </header>
   );
 }
@@ -313,12 +319,15 @@ export function SectionTitle({ children, action, className }: { children: ReactN
 
 export function EmptyState({
   icon: Icon,
+  art,
   title,
   text,
   action,
   className,
 }: {
-  icon: LucideIcon;
+  icon?: LucideIcon;
+  /** Illustration statt Symbol */
+  art?: ReactNode;
   title: string;
   text?: ReactNode;
   action?: ReactNode;
@@ -326,9 +335,15 @@ export function EmptyState({
 }) {
   return (
     <div className={cn('flex flex-col items-center px-6 py-10 text-center', className)}>
-      <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-surface-2 text-fg-muted">
-        <Icon className="size-6" aria-hidden />
-      </div>
+      {art ? (
+        <div className="mb-3">{art}</div>
+      ) : (
+        Icon && (
+          <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-surface-2 text-fg-muted">
+            <Icon className="size-6" aria-hidden />
+          </div>
+        )
+      )}
       <h3 className="font-semibold">{title}</h3>
       {text && <p className="mt-1 max-w-sm text-sm text-fg-muted">{text}</p>}
       {action && <div className="mt-5">{action}</div>}

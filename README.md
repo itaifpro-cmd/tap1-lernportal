@@ -91,6 +91,7 @@ src/
   components/          UI-Bausteine (Button, Card, Dialog, Field, …)
   content/             Lerninhalte: teil-1|2|3, exams, types.ts  ← hier wird ersetzt
   diagrams/            Interaktive Diagramme (registry.tsx)
+  illustrations/       Animierte Vektor-Illustrationen für Teile, Themen und Bereiche (registry.ts)
   features/            Seiten: dashboard, learn, lesson, flashcards, quiz, practice, exam, plan, settings, info
   lib/                 Logik ohne UI: planner, srs, quiz, trainers, backup, dates, progress
   stores/              Zustand-Stores: progress, settings, plan, toast

@@ -4,8 +4,9 @@ import { Check, ChevronDown, Clock, Hourglass, PartyPopper, Target } from 'lucid
 import { cardKey, getPart, getTopic, unitHref, type SubtopicEntry } from '@/content';
 import type { Subtopic } from '@/content/types';
 import { UNIT_LABEL, unitsOf, type UnitInfo } from '@/content/units';
-import { UNIT_ICON, contentIcon } from '@/components/icons';
 import { Card, ProgressRing, StatusBadge } from '@/components/ui';
+import { Illustration, IllustrationTile } from '@/illustrations/Illustration';
+import { topicIllustration, type IllustrationName } from '@/illustrations/registry';
 import { useProgress, type ProgressData } from '@/stores/progress';
 import { subtopicState, topicProgress, unitFraction } from '@/lib/progress';
 import { isDue } from '@/lib/srs';
@@ -13,9 +14,10 @@ import { todayISO } from '@/lib/dates';
 import { cn } from '@/lib/cn';
 import { DEFAULT_PASS_PERCENT } from '@/config/exam';
 import { NotFound } from '@/features/info/NotFound';
-import { Breadcrumbs, PartIcon, RelevanceBadge } from './shared';
+import { Breadcrumbs, RelevanceBadge } from './shared';
 import { MediaList } from './MediaList';
 
+const UNIT_ART: Record<UnitInfo['kind'], IllustrationName> = { lektion: 'lektion', karten: 'karten', quiz: 'quiz' };
 
 function unitStatus(p: ProgressData, s: Subtopic, u: UnitInfo): { text: string; done: boolean; fraction: number } {
   const f = unitFraction(p, s, u.kind);
@@ -51,17 +53,16 @@ function UnitTile({
   progress: ProgressData;
   highlight: boolean;
 }) {
-  const Icon = UNIT_ICON[unit.kind];
   const st = unitStatus(progress, entry.subtopic, unit);
   const inner = (
     <>
-      <span
-        className={cn(
-          'flex size-9 shrink-0 items-center justify-center rounded-xl',
-          st.done ? 'bg-success-soft text-success-ink' : unit.available ? 'bg-part-soft text-part-ink' : 'bg-surface-2 text-fg-subtle',
+      <span className="relative shrink-0">
+        <IllustrationTile name={UNIT_ART[unit.kind]} size="sm" muted={!unit.available} />
+        {st.done && (
+          <span className="absolute -right-1 -bottom-1 flex size-5 items-center justify-center rounded-full bg-success text-white ring-2 ring-surface">
+            <Check className="size-3" strokeWidth={3.2} aria-hidden />
+          </span>
         )}
-      >
-        {st.done ? <Check className="size-[18px]" strokeWidth={2.6} aria-hidden /> : <Icon className="size-[18px]" aria-hidden />}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold">{UNIT_LABEL[unit.kind]}</span>
@@ -73,7 +74,7 @@ function UnitTile({
     </>
   );
   const cls = cn(
-    'flex items-center gap-3 rounded-xl border p-3 text-left transition-[border-color,background-color,box-shadow]',
+    'group flex items-center gap-3 rounded-xl border p-2.5 text-left transition-[border-color,background-color,box-shadow]',
     unit.available
       ? 'border-border bg-surface hover:border-border-strong hover:bg-surface-2/50'
       : 'cursor-not-allowed border-dashed border-border-strong bg-transparent opacity-70',
@@ -101,7 +102,6 @@ export function TopicPage() {
   const { topic } = tEntry;
   const agg = topicProgress(progress, topic);
   const complete = agg.totalUnits > 0 && agg.doneUnits === agg.totalUnits;
-  const Icon = contentIcon(topic.icon);
   const topicIndex = part.topics.findIndex((t) => t.id === topic.id);
 
   // Empfehlung: erste offene, verfügbare Einheit
@@ -125,9 +125,9 @@ export function TopicPage() {
       />
 
       <header className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-4">
-          <PartIcon icon={Icon} size="lg" />
-          <div>
+        <div className="flex items-center gap-4 sm:gap-6">
+          <Illustration name={topicIllustration(topic)} backdrop className="-my-3 size-24 shrink-0 sm:size-32" />
+          <div className="min-w-0">
             <div className="text-sm font-medium text-part-ink">
               Teil {part.number} · Thema {topicIndex + 1} von {part.topics.length}
             </div>
@@ -139,7 +139,7 @@ export function TopicPage() {
           <ProgressRing value={agg.fraction} size={72} stroke={7} tone={complete ? 'success' : 'part'} label="Themenfortschritt">
             <span className="text-sm font-semibold tabular-nums">{Math.round(agg.fraction * 100)} %</span>
           </ProgressRing>
-          <span className="text-sm text-fg-muted">
+          <span className="text-sm whitespace-nowrap text-fg-muted">
             {agg.doneUnits}/{agg.totalUnits} Einheiten
           </span>
         </div>

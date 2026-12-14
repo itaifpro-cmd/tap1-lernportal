@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
-import { ClipboardCheck, Columns2, ExternalLink, FileQuestion, KeyRound, Pause, Play, RotateCcw, Timer } from 'lucide-react';
+import { ClipboardCheck, Columns2, ExternalLink, Pause, Play, RotateCcw, Timer } from 'lucide-react';
 import { Button, ButtonLink, EmptyState } from '@/components/ui';
 import { FocusTopBar } from '@/components/FocusTopBar';
+import { Illustration } from '@/illustrations/Illustration';
 import { Modal } from '@/components/Dialog';
 import { EXAM, gradeFor } from '@/config/exam';
 import { useProgress } from '@/stores/progress';
@@ -29,7 +30,7 @@ export function ArchiveViewer() {
       return (
         <Shell title="Prüfungsarchiv">
           <EmptyState
-            icon={KeyRound}
+            art={<Illustration name="archiv" backdrop className="size-36" />}
             title="Zugriff erneut erlauben"
             text={`Dein Browser möchte den Zugriff auf „${folderName ?? 'deinen Ordner'}“ bestätigt haben.`}
             action={<Button onClick={() => void regrant()}>Zugriff erlauben</Button>}
@@ -41,7 +42,7 @@ export function ArchiveViewer() {
     return (
       <Shell title="Prüfungsarchiv">
         <EmptyState
-          icon={FileQuestion}
+          art={<Illustration name="nicht-gefunden" backdrop className="size-36" />}
           title="Datei nicht gefunden"
           text="Einzeln geöffnete Dateien sind nach dem Neuladen nicht mehr verfügbar – öffne sie einfach erneut."
           action={<ButtonLink to="/pruefung/archiv">Zum Prüfungsarchiv</ButtonLink>}

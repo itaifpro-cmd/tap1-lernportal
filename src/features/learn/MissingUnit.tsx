@@ -1,5 +1,5 @@
-import { Construction } from 'lucide-react';
 import { ButtonLink, EmptyState } from '@/components/ui';
+import { Illustration } from '@/illustrations/Illustration';
 import { topicHref, type SubtopicEntry } from '@/content';
 import { FocusTopBar } from '@/components/FocusTopBar';
 
@@ -10,7 +10,7 @@ export function MissingUnit({ entry, what }: { entry: SubtopicEntry | null; what
     <div className="min-h-dvh">
       <FocusTopBar closeTo={back} title={entry?.subtopic.title ?? 'Nicht gefunden'} />
       <EmptyState
-        icon={Construction}
+        art={<Illustration name={entry ? 'baustelle' : 'nicht-gefunden'} backdrop className="size-40" />}
         title={entry ? `${what} folgt noch` : 'Diese Einheit gibt es nicht'}
         text={
           entry

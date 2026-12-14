@@ -1,7 +1,6 @@
 import { Link } from 'react-router';
 import { ChevronRight } from 'lucide-react';
 import { Fragment, type ReactNode } from 'react';
-import { cn } from '@/lib/cn';
 import type { Relevance } from '@/content/types';
 import { Badge } from '@/components/ui';
 import { Flame } from 'lucide-react';
@@ -34,24 +33,6 @@ export function RelevanceBadge({ relevance }: { relevance?: Relevance }) {
       Prüfungsrelevant
     </Badge>
   ) : null;
-}
-
-export function PartIcon({
-  icon: Icon,
-  className,
-  size = 'md',
-}: {
-  icon: React.ComponentType<{ className?: string }>;
-  className?: string;
-  size?: 'sm' | 'md' | 'lg';
-}) {
-  const s = { sm: 'size-9 rounded-xl', md: 'size-11 rounded-2xl', lg: 'size-14 rounded-2xl' }[size];
-  const i = { sm: 'size-[18px]', md: 'size-5', lg: 'size-7' }[size];
-  return (
-    <span className={cn('flex shrink-0 items-center justify-center bg-part-soft text-part-ink', s, className)}>
-      <Icon className={i} aria-hidden />
-    </span>
-  );
 }
 
 export function Stat({ label, value, className }: { label: string; value: ReactNode; className?: string }) {

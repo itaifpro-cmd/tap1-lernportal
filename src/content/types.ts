@@ -28,7 +28,8 @@ export interface Part {
   motto: string;
   summary: string;
   color: PartColor;
-  icon: string;
+  /** Name einer Illustration (src/illustrations/registry.ts). Standard: die id des Teils */
+  illustration?: string;
   status: ContentStatus;
   topics: Topic[];
 }
@@ -37,7 +38,8 @@ export interface Topic {
   id: string;
   title: string;
   summary: string;
-  icon?: string;
+  /** Name einer Illustration (src/illustrations/registry.ts). Standard: die id des Themas, sonst ein Buch */
+  illustration?: string;
   subtopics: Subtopic[];
 }
 

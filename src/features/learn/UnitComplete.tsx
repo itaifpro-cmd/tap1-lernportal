@@ -1,14 +1,14 @@
 import { useEffect, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, type LucideIcon } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ButtonLink } from '@/components/ui';
 import { celebrate } from '@/components/Confetti';
-import { cn } from '@/lib/cn';
+import { Illustration } from '@/illustrations/Illustration';
+import type { IllustrationName } from '@/illustrations/registry';
 
 /** Abschluss-Bildschirm für Lektion, Lernkarten und Quiz */
 export function UnitComplete({
-  icon: Icon,
-  tone = 'success',
+  art,
   title,
   text,
   children,
@@ -17,8 +17,8 @@ export function UnitComplete({
   extra,
   confetti = true,
 }: {
-  icon: LucideIcon;
-  tone?: 'success' | 'warning' | 'part';
+  /** Illustration über dem Titel */
+  art: IllustrationName;
   title: string;
   text?: ReactNode;
   children?: ReactNode;
@@ -36,14 +36,8 @@ export function UnitComplete({
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-        className={cn(
-          'flex size-20 items-center justify-center rounded-3xl',
-          tone === 'success' && 'bg-success-soft text-success-ink',
-          tone === 'warning' && 'bg-warning-soft text-warning-ink',
-          tone === 'part' && 'bg-part-soft text-part-ink',
-        )}
       >
-        <Icon className="size-10" aria-hidden />
+        <Illustration name={art} backdrop className="size-36 sm:size-40" />
       </motion.div>
       <motion.h1
         initial={{ opacity: 0, y: 8 }}

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Layers } from 'lucide-react';
 import { cardKey, topicHref, unitHref, type SubtopicEntry } from '@/content';
 import { FocusTopBar } from '@/components/FocusTopBar';
 import { ProgressBar, StatusBadge } from '@/components/ui';
@@ -49,7 +48,7 @@ function Deck({ entry }: { entry: SubtopicEntry }) {
       <div className={cn('min-h-dvh', partClass(entry))}>
         <FocusTopBar closeTo={topicHref(entry)} title={s.title} subtitle="Lernkarten abgeschlossen" />
         <UnitComplete
-          icon={Layers}
+          art="karten"
           title={strong ? 'Karten sitzen!' : 'Runde geschafft!'}
           text={
             <>

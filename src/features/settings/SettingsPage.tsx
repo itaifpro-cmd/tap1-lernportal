@@ -87,7 +87,7 @@ export function SettingsPage() {
               onSelect={s.setLearnMode}
               icon={Sparkles}
               title="Interaktiv"
-              text="Diagramme erkunden, Schritte aufdecken, sanfte Animationen."
+              text="Diagramme erkunden, Schritte aufdecken, bewegte Bilder und sanfte Animationen."
               good="Gut, wenn du durch Ausprobieren lernst und Abwechslung brauchst."
             />
             <ModeCard
@@ -96,7 +96,7 @@ export function SettingsPage() {
               onSelect={s.setLearnMode}
               icon={Focus}
               title="Fokus"
-              text="Alles sofort sichtbar, ruhige Darstellung, keine Klick-Erkundung."
+              text="Alles sofort sichtbar, ruhige Darstellung, Bilder stehen still, keine Klick-Erkundung."
               good="Gut, wenn dich Interaktionen ablenken oder du schnell wiederholen willst."
             />
           </div>
@@ -163,6 +163,7 @@ export function SettingsPage() {
             <LinkRow to="/so-lernst-du" icon={BookOpenCheck} title="So lernst du hier" text="Die Lernmethoden hinter dem Portal – kurz erklärt." />
             <LinkRow to="/ueben#modelle" icon={Sparkles} title="Interaktive Modelle" text="Alle Diagramme zum freien Ausprobieren." />
             <LinkRow to="/diagramme" icon={Eye} title="Diagramm-Galerie" text="Für Inhalte-Autor:innen: alle Diagramme mit ihren Optionen." />
+            <LinkRow to="/illustrationen" icon={Palette} title="Illustrationen" text="Alle animierten Illustrationen für Teile, Themen und Bereiche." />
           </ul>
           <p className="text-xs text-fg-subtle">Inhaltsstand {CONTENT_SIGNATURE}</p>
         </Section>

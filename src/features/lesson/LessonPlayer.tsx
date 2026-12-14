@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type TouchEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, BookOpenCheck, Check, RotateCcw, Target } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, RotateCcw, Target } from 'lucide-react';
 import { topicHref, unitHref, type SubtopicEntry } from '@/content';
 import { Button, Kbd, StatusBadge } from '@/components/ui';
 import { FocusTopBar, Segments } from '@/components/FocusTopBar';
@@ -107,7 +107,7 @@ function Lesson({ entry }: { entry: SubtopicEntry }) {
       <div className={cn('min-h-dvh', partClass(entry))}>
         <FocusTopBar closeTo={topicHref(entry)} title={s.title} subtitle="Lektion abgeschlossen" />
         <UnitComplete
-          icon={BookOpenCheck}
+          art="geschafft"
           title="Lektion geschafft!"
           text={
             nx.isTopic

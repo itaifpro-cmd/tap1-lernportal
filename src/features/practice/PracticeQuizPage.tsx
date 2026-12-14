@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router';
-import { NotebookPen, RotateCcw, Shuffle } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { ALL_QUESTIONS, getQuestion, getSubtopic } from '@/content';
 import { Button, ButtonLink, EmptyState } from '@/components/ui';
 import { FocusTopBar } from '@/components/FocusTopBar';
+import { Illustration } from '@/illustrations/Illustration';
 import { celebrate } from '@/components/Confetti';
 import { useProgress } from '@/stores/progress';
 import { shuffle } from '@/lib/quiz';
@@ -77,7 +78,7 @@ function PracticeQuiz({ mode }: { mode: 'fehler' | 'mix' }) {
         <FocusTopBar closeTo="/ueben" title={title} />
         <EmptyState
           className="py-20"
-          icon={mode === 'fehler' ? NotebookPen : Shuffle}
+          art={<Illustration name={mode === 'fehler' ? 'pause' : 'baustelle'} backdrop className="size-40" />}
           title={mode === 'fehler' ? 'Dein Fehlerheft ist leer' : 'Noch keine Fragen vorhanden'}
           text={
             mode === 'fehler'

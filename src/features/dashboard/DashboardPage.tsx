@@ -1,25 +1,12 @@
 import { useMemo, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import {
-  ArrowRight,
-  CalendarDays,
-  CalendarPlus,
-  ChevronRight,
-  Construction,
-  Flame,
-  GraduationCap,
-  Layers,
-  NotebookPen,
-  Play,
-  Shuffle,
-  Sparkles,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowRight, CalendarPlus, ChevronRight, Construction, Flame, Play } from 'lucide-react';
 import { PARTS, getSubtopic, partHref, unitHref, type SubtopicEntry } from '@/content';
 import type { UnitKind } from '@/content/types';
 import { UNIT_LABEL, unitsOf } from '@/content/units';
-import { contentIcon } from '@/components/icons';
-import { Badge, Button, ButtonLink, Card, ProgressBar, ProgressRing, SectionTitle, StatusBadge } from '@/components/ui';
+import { Illustration, IllustrationTile } from '@/illustrations/Illustration';
+import { partIllustration, topicIllustration, type IllustrationName } from '@/illustrations/registry';
+import { Badge, Button, ButtonLink, Card, ProgressBar, SectionTitle, StatusBadge } from '@/components/ui';
 import { useProgress } from '@/stores/progress';
 import { useSettings } from '@/stores/settings';
 import { EXAM, gradeFor } from '@/config/exam';
@@ -38,11 +25,11 @@ interface Next {
   plannedFor?: string;
 }
 
-function greeting(now = new Date()) {
+function greeting(now = new Date()): { text: string; art: IllustrationName } {
   const h = now.getHours();
-  if (h >= 5 && h < 11) return 'Guten Morgen';
-  if (h >= 17 || h < 5) return 'Guten Abend';
-  return 'Hallo';
+  if (h >= 5 && h < 11) return { text: 'Guten Morgen', art: 'start-morgen' };
+  if (h >= 17 || h < 5) return { text: 'Guten Abend', art: 'start-abend' };
+  return { text: 'Hallo', art: 'start-tag' };
 }
 
 export function DashboardPage() {
@@ -52,6 +39,7 @@ export function DashboardPage() {
   const planData = usePlan();
   const today = todayISO();
   const daysLeft = diffDaysISO(today, examDate);
+  const hello = greeting();
 
   // Als Nächstes: mit Plan in Planreihenfolge, sonst in Inhaltsreihenfolge
   const next = useMemo((): Next | null => {
@@ -73,10 +61,13 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <header>
-        <div className="mb-1.5 text-sm font-medium text-fg-muted">{fmt(today, 'EEEE, d. MMMM')}</div>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{greeting()}!</h1>
-        <p className="mt-2 max-w-2xl text-fg-muted">{subtitle}</p>
+      <header className="flex items-center gap-4 sm:gap-8">
+        <div className="min-w-0 flex-1">
+          <div className="mb-1.5 text-sm font-medium text-fg-muted">{fmt(today, 'EEEE, d. MMMM')}</div>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{hello.text}!</h1>
+          <p className="mt-2 max-w-2xl text-fg-muted">{subtitle}</p>
+        </div>
+        <Illustration name={hello.art} backdrop className="-my-4 size-24 shrink-0 sm:size-36" />
       </header>
 
       {!welcomeDismissed && <Welcome nextHref={next ? unitHref(next.entry, next.kind) : '/lernen'} />}
@@ -144,9 +135,7 @@ function Welcome({ nextHref }: { nextHref: string }) {
   return (
     <Card className="p-5 sm:p-6">
       <div className="flex items-start gap-4">
-        <span className="hidden size-11 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-primary-ink sm:flex">
-          <Sparkles className="size-5.5" aria-hidden />
-        </span>
+        <IllustrationTile name="lernen" size="lg" animate="loop" className="max-sm:hidden" />
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-semibold tracking-tight">Willkommen! So holst du das meiste raus</h2>
           <p className="mt-1 text-sm text-fg-muted">
@@ -210,9 +199,7 @@ function NextUp({
   if (!next)
     return (
       <Card className="flex items-start gap-4 p-5 sm:p-6">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-success-soft text-success-ink">
-          <GraduationCap className="size-5.5" aria-hidden />
-        </span>
+        <IllustrationTile name="geschafft" size="lg" animate="loop" />
         <div>
           <h2 className="text-lg font-semibold tracking-tight">Alles durchgearbeitet</h2>
           <p className="mt-1 text-sm text-fg-muted">
@@ -234,39 +221,44 @@ function NextUp({
   return (
     <Card className={cn(`part-${entry.part.number}`, 'relative overflow-hidden p-5 sm:p-6')}>
       <div className="absolute inset-x-0 top-0 h-1 bg-part" aria-hidden />
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span className="font-medium text-fg-muted">
-          {!next.plannedFor
-            ? 'Als Nächstes'
-            : next.plannedFor < today
-              ? 'Als Nächstes laut Plan'
-              : next.plannedFor === today
-                ? 'Heute dran'
-                : 'Vorarbeiten'}
-        </span>
-        {next.plannedFor && next.plannedFor < today && (
-          <Badge tone="warning">offen seit {fmt(next.plannedFor, 'EEEEEE, d. MMM')}</Badge>
-        )}
-        <StatusBadge status={entry.subtopic.status} />
-      </div>
-      <h2 className="mt-2 text-xl font-semibold tracking-tight text-balance sm:text-2xl">{entry.subtopic.title}</h2>
-      <p className="mt-1 text-sm text-fg-muted">
-        <span className="font-medium text-part-ink">
-          {UNIT_LABEL[kind]}
-          {unit ? ` · ${minutesLabel(unit.minutes)}` : ''}
-        </span>
-        {' · '}Teil {entry.part.number} · {entry.topic.title}
-      </p>
-      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <ButtonLink to={href} variant="part" icon={Play}>
-          {started ? 'Weitermachen' : `${UNIT_LABEL[kind]} starten`}
-        </ButtonLink>
-        {showLast && (
-          <Link to={last.href} className="group min-w-0 text-sm text-fg-muted hover:text-fg">
-            Zuletzt: <span className="font-medium text-fg group-hover:underline">{last.title}</span>
-            {last.subtitle ? ` · ${last.subtitle.split(' · ')[0]}` : ''}
-          </Link>
-        )}
+      <div className="flex items-center gap-6">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="font-medium text-fg-muted">
+              {!next.plannedFor
+                ? 'Als Nächstes'
+                : next.plannedFor < today
+                  ? 'Als Nächstes laut Plan'
+                  : next.plannedFor === today
+                    ? 'Heute dran'
+                    : 'Vorarbeiten'}
+            </span>
+            {next.plannedFor && next.plannedFor < today && (
+              <Badge tone="warning">offen seit {fmt(next.plannedFor, 'EEEEEE, d. MMM')}</Badge>
+            )}
+            <StatusBadge status={entry.subtopic.status} />
+          </div>
+          <h2 className="mt-2 text-xl font-semibold tracking-tight text-balance sm:text-2xl">{entry.subtopic.title}</h2>
+          <p className="mt-1 text-sm text-fg-muted">
+            <span className="font-medium text-part-ink">
+              {UNIT_LABEL[kind]}
+              {unit ? ` · ${minutesLabel(unit.minutes)}` : ''}
+            </span>
+            {' · '}Teil {entry.part.number} · {entry.topic.title}
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <ButtonLink to={href} variant="part" icon={Play}>
+              {started ? 'Weitermachen' : `${UNIT_LABEL[kind]} starten`}
+            </ButtonLink>
+            {showLast && (
+              <Link to={last.href} className="group min-w-0 text-sm text-fg-muted hover:text-fg">
+                Zuletzt: <span className="font-medium text-fg group-hover:underline">{last.title}</span>
+                {last.subtitle ? ` · ${last.subtitle.split(' · ')[0]}` : ''}
+              </Link>
+            )}
+          </div>
+        </div>
+        <IllustrationTile name={topicIllustration(entry.topic)} size="xl" animate="loop" className="max-sm:hidden" />
       </div>
     </Card>
   );
@@ -289,9 +281,7 @@ function PlanStatusLine({ plan, status, today }: NonNullable<ReturnType<typeof u
 function PlanCta({ examDate }: { examDate: string }) {
   return (
     <Card className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-primary-ink">
-        <CalendarDays className="size-5.5" aria-hidden />
-      </span>
+      <IllustrationTile name="lernplan" size="lg" />
       <div className="min-w-0 flex-1">
         <h2 className="font-semibold">Lass dir einen Lernplan bauen</h2>
         <p className="mt-1 text-sm text-fg-muted">
@@ -320,21 +310,19 @@ function ReviewCard() {
       <ul className="-mx-2 mt-3">
         <RowLink
           to={due > 0 ? '/ueben/wiederholen' : '/ueben'}
-          icon={Layers}
-          tone="primary"
+          art="karten"
           title="Lernkarten"
           value={due > 0 ? `${due} fällig` : 'nichts fällig'}
           strong={due > 0}
         />
         <RowLink
           to={mistakes > 0 ? '/ueben/quiz/fehler' : '/ueben'}
-          icon={NotebookPen}
-          tone="warning"
+          art="fehlerheft"
           title="Fehlerheft"
           value={mistakes > 0 ? `${mistakes} offen` : 'leer'}
           strong={mistakes > 0}
         />
-        <RowLink to="/ueben/quiz/mix?n=10" icon={Shuffle} tone="neutral" title="Gemischtes Quiz" value="10 Fragen" />
+        <RowLink to="/ueben/quiz/mix?n=10" art="quiz" title="Gemischtes Quiz" value="10 Fragen" />
       </ul>
     </Card>
   );
@@ -342,15 +330,13 @@ function ReviewCard() {
 
 function RowLink({
   to,
-  icon: Icon,
-  tone,
+  art,
   title,
   value,
   strong,
 }: {
   to: string;
-  icon: LucideIcon;
-  tone: keyof typeof STATUS_TONE;
+  art: IllustrationName;
   title: string;
   value: ReactNode;
   strong?: boolean;
@@ -358,9 +344,7 @@ function RowLink({
   return (
     <li>
       <Link to={to} className="group flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-surface-2">
-        <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg', STATUS_TONE[tone])}>
-          <Icon className="size-4" aria-hidden />
-        </span>
+        <IllustrationTile name={art} size="sm" />
         <span className="min-w-0 flex-1 text-sm font-medium">{title}</span>
         <span className={cn('text-sm tabular-nums', strong ? 'font-semibold text-fg' : 'text-fg-muted')}>{value}</span>
         <ChevronRight className="size-4 shrink-0 text-fg-subtle transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -379,8 +363,11 @@ function ExamCard({ mockDates }: { mockDates: string[] }) {
   );
   const grade = best ? gradeFor(best.points, best.max) : null;
   return (
-    <Card className="p-5">
-      <h2 className="font-semibold">Prüfungstraining</h2>
+    <Card className="group p-5">
+      <div className="flex items-center gap-3">
+        <IllustrationTile name="probeklausur" size="sm" />
+        <h2 className="font-semibold">Prüfungstraining</h2>
+      </div>
       {best && grade ? (
         <div className="mt-3">
           <div className="flex items-baseline gap-2">
@@ -395,7 +382,7 @@ function ExamCard({ mockDates }: { mockDates: string[] }) {
           <ProgressBar value={grade.percent / 100} className="mt-3" label="Bestes Ergebnis" />
         </div>
       ) : (
-        <p className="mt-0.5 text-sm text-fg-muted">
+        <p className="mt-3 text-sm text-fg-muted">
           {EXAM.durationMin} Minuten, {EXAM.mockTaskCount} Aufgaben – so wie in der echten {EXAM.short}. Am besten erst, wenn ein paar
           Themen sitzen.
         </p>
@@ -427,19 +414,20 @@ function Progress() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {PARTS.map((part) => {
           const agg = partProgress(p, part);
-          const Icon = contentIcon(part.icon);
           const pct = Math.round(agg.fraction * 100);
           return (
             <Link key={part.id} to={partHref(part)} className={`part-${part.number} group block rounded-2xl`}>
               <Card className="flex h-full items-center gap-4 p-4 transition-[border-color,box-shadow] group-hover:border-border-strong group-hover:shadow-pop">
-                <ProgressRing value={agg.fraction} size={60} stroke={6} label={`Teil ${part.number}: ${pct} Prozent`}>
-                  <Icon className="size-5 text-part-ink" aria-hidden />
-                </ProgressRing>
+                <IllustrationTile name={partIllustration(part)} size="lg" />
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-medium text-part-ink">Teil {part.number}</div>
                   <div className="leading-snug font-semibold text-balance">{part.title}</div>
-                  <div className="mt-0.5 text-sm text-fg-muted tabular-nums">
-                    {pct}&nbsp;% · {agg.doneSubtopics}/{agg.totalSubtopics} Themen
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <ProgressBar value={agg.fraction} size="sm" label={`Teil ${part.number}: ${pct} Prozent`} />
+                    <span className="shrink-0 text-xs text-fg-muted tabular-nums">{pct}&nbsp;%</span>
+                  </div>
+                  <div className="mt-1 text-xs text-fg-muted tabular-nums">
+                    {agg.doneSubtopics}/{agg.totalSubtopics} Themen geschafft
                   </div>
                 </div>
                 <ChevronRight className="size-4 shrink-0 text-fg-subtle transition-transform group-hover:translate-x-0.5" aria-hidden />

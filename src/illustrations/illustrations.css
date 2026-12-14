@@ -1,0 +1,625 @@
+/*
+ * Illustrationen
+ * ==============
+ * Farben: Jede Illustration färbt sich über --part (Klasse .part-1|2|3 an einem Vorfahren oder am <svg>).
+ * Die Töne werden am <svg> selbst berechnet, damit --part aus dem Kontext greift.
+ * Animationen: Klassen i-* (Dauerschleifen) und e-* (einmaliger Auftritt). Ruhezustand = Bild ohne Animation,
+ * damit „Bewegung reduzieren“ und der Lernmodus „Fokus“ einfach alle Animationen abschalten können.
+ */
+
+.ill {
+  --ill-main: var(--part);
+  --ill-deep: color-mix(in oklab, var(--part) 68%, #0d1020);
+  --ill-light: color-mix(in oklab, var(--part) 48%, #fff);
+  --ill-tint: color-mix(in oklab, var(--part) 16%, #fff);
+  --ill-bg: var(--part-soft);
+  --ill-paper: #ffffff;
+  --ill-paper-2: #e6eaf1;
+  --ill-mute: #c4cbd7;
+  --ill-ink: #283041;
+  --ill-ink-2: #46506a;
+  /* dünne Linien direkt auf dem Hintergrund (Beine, Schnüre) */
+  --ill-line: #46506a;
+  --ill-accent: #fbb315;
+  --ill-accent-deep: #e08e0b;
+  --ill-good: #12b33a;
+  --ill-bad: #e5484d;
+  --ill-shadow: rgb(16 24 40 / 0.09);
+  --ill-skin-1: #f3cdb0;
+  --ill-skin-2: #d29a72;
+  --ill-skin-3: #8f5d3d;
+  --ill-p1: var(--p1);
+  --ill-p2: var(--p2);
+  --ill-p3: var(--p3);
+  display: block;
+  overflow: visible;
+}
+
+.dark .ill {
+  --ill-deep: color-mix(in oklab, var(--part) 70%, #000);
+  --ill-light: color-mix(in oklab, var(--part) 62%, #fff);
+  --ill-tint: color-mix(in oklab, var(--part) 30%, #2a3142);
+  --ill-bg: color-mix(in oklab, var(--part) 15%, transparent);
+  --ill-paper: #e9ecf2;
+  --ill-paper-2: #b7bfcc;
+  --ill-mute: #7d8698;
+  --ill-ink: #3a4357;
+  --ill-ink-2: #5b6782;
+  --ill-line: #98a2b6;
+  --ill-shadow: rgb(0 0 0 / 0.32);
+}
+
+/* Alles, was sich bewegt, dreht und skaliert um die eigene Mitte (oder --o) */
+.ill [class*='i-'],
+.ill [class*='e-'] {
+  transform-box: fill-box;
+  transform-origin: var(--o, center);
+}
+
+/* ---------- Dauerschleifen ---------- */
+
+.ill .i-float {
+  animation: ill-float var(--t, 4s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-float {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(var(--dy, -3px));
+  }
+}
+
+.ill .i-drift {
+  animation: ill-drift var(--t, 9s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-drift {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateX(var(--dx, 5px));
+  }
+}
+
+.ill .i-spin {
+  animation: ill-spin var(--t, 8s) var(--d, 0s) linear infinite both;
+}
+.ill .i-spin-rev {
+  animation: ill-spin var(--t, 8s) var(--d, 0s) linear infinite reverse both;
+}
+@keyframes ill-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ill .i-sway {
+  animation: ill-sway var(--t, 3.4s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-sway {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: rotate(calc(var(--r, 6deg) * -1));
+  }
+  75% {
+    transform: rotate(var(--r, 6deg));
+  }
+}
+
+.ill .i-swing {
+  animation: ill-swing var(--t, 4s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-swing {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: rotate(var(--r, 28deg));
+  }
+  42% {
+    transform: rotate(calc(var(--r, 28deg) * -0.7));
+  }
+  62% {
+    transform: rotate(calc(var(--r, 28deg) * 0.35));
+  }
+  80% {
+    transform: rotate(calc(var(--r, 28deg) * -0.12));
+  }
+}
+
+.ill .i-pulse {
+  animation: ill-pulse var(--t, 2.6s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-pulse {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scale(var(--s, 1.08));
+  }
+}
+
+.ill .i-blink {
+  animation: ill-blink var(--t, 1.8s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.ill .i-twinkle {
+  animation: ill-twinkle var(--t, 2.8s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-twinkle {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.45) rotate(45deg);
+    opacity: 0.4;
+  }
+}
+
+/* Funkwellen, Ringe: dehnen sich aus, verblassen und kommen zurück */
+.ill .i-wave {
+  animation: ill-wave var(--t, 2.6s) var(--d, 0s) ease-out infinite both;
+}
+@keyframes ill-wave {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+
+/* Datenpakete: wandern um --dx/--dy und blenden an den Enden aus */
+.ill .i-travel {
+  animation: ill-travel var(--t, 2.4s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-travel {
+  0% {
+    transform: none;
+    opacity: 0;
+  }
+  12%,
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, 0px), var(--dy, 0px));
+    opacity: 0;
+  }
+}
+
+/* Gestrichelte Linien fließen (Element braucht pathLength="100" und stroke-dasharray) */
+.ill .i-flow {
+  animation: ill-flow var(--t, 1.6s) var(--d, 0s) linear infinite both;
+}
+@keyframes ill-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* Zeilen „tippen“: kurz weg, dann von links aufbauen */
+.ill .i-type {
+  --o: left center;
+  animation: ill-type var(--t, 4s) var(--d, 0s) ease-out infinite both;
+}
+@keyframes ill-type {
+  0%,
+  100% {
+    transform: none;
+  }
+  6%,
+  14% {
+    transform: scaleX(0);
+  }
+  42% {
+    transform: none;
+  }
+}
+
+/* Balken wachsen und schrumpfen leicht */
+.ill .i-grow {
+  --o: center bottom;
+  animation: ill-grow var(--t, 3.2s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-grow {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scaleY(var(--s, 0.72));
+  }
+}
+
+.ill .i-hop {
+  animation: ill-hop var(--t, 2.4s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-hop {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(var(--dy, -5px));
+  }
+  45% {
+    transform: translateY(1px);
+  }
+}
+
+.ill .i-lift {
+  animation: ill-lift var(--t, 2.6s) var(--d, 0s) cubic-bezier(0.45, 0, 0.3, 1) infinite both;
+}
+@keyframes ill-lift {
+  0%,
+  100% {
+    transform: none;
+  }
+  40%,
+  60% {
+    transform: translateY(var(--dy, -6px));
+  }
+}
+
+.ill .i-nudge {
+  animation: ill-nudge var(--t, 1.8s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-nudge {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateX(var(--dx, 3px));
+  }
+}
+
+/* Stift schreibt: kleine Zickzack-Bewegung */
+.ill .i-write {
+  animation: ill-write var(--t, 1.6s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-write {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translate(3px, 1.5px) rotate(2deg);
+  }
+  50% {
+    transform: translate(6px, 0);
+  }
+  75% {
+    transform: translate(3px, -1px) rotate(-1deg);
+  }
+}
+
+/* Dampf, Gedanken: steigen auf und verblassen */
+.ill .i-steam {
+  animation: ill-steam var(--t, 2.8s) var(--d, 0s) ease-out infinite both;
+}
+@keyframes ill-steam {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(-7px);
+    opacity: 0;
+  }
+  61% {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+}
+
+/* Konfetti fällt und dreht sich */
+.ill .i-fall {
+  animation: ill-fall var(--t, 3s) var(--d, 0s) ease-in infinite both;
+}
+@keyframes ill-fall {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  70% {
+    transform: translate(var(--dx, 2px), var(--dy, 14px)) rotate(var(--r, 160deg));
+    opacity: 0;
+  }
+  71% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+}
+
+/* Münze fällt in den Stapel */
+.ill .i-drop {
+  animation: ill-drop var(--t, 2.8s) var(--d, 0s) cubic-bezier(0.5, 0, 0.75, 0) infinite both;
+}
+@keyframes ill-drop {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  45% {
+    transform: translateY(var(--dy, 18px));
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(var(--dy, 18px));
+    opacity: 0;
+  }
+  51% {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+
+/* Bügel eines Schlosses: öffnet kurz und schließt */
+.ill .i-unlock {
+  animation: ill-unlock var(--t, 3.6s) var(--d, 0s) cubic-bezier(0.5, 0, 0.3, 1) infinite both;
+}
+@keyframes ill-unlock {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+  25%,
+  40% {
+    transform: translateY(var(--dy, -4px));
+  }
+}
+
+/* Fahne weht */
+.ill .i-flag {
+  --o: left center;
+  animation: ill-flag var(--t, 2.2s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-flag {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: skewY(-7deg) scaleX(0.9);
+  }
+}
+
+/* Karte wandert in die nächste Spalte und taucht wieder auf */
+.ill .i-move {
+  animation: ill-move var(--t, 5s) var(--d, 0s) cubic-bezier(0.55, 0, 0.3, 1) infinite both;
+}
+@keyframes ill-move {
+  0%,
+  12% {
+    transform: none;
+    opacity: 1;
+  }
+  38% {
+    transform: translate(calc(var(--dx, 30px) * 0.5), -5px) rotate(4deg);
+  }
+  55%,
+  82% {
+    transform: translate(var(--dx, 30px), var(--dy, 0px));
+    opacity: 1;
+  }
+  88% {
+    transform: translate(var(--dx, 30px), var(--dy, 0px));
+    opacity: 0;
+  }
+  92% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+/* Schädling prallt am Schild ab */
+.ill .i-bounce-off {
+  animation: ill-bounce-off var(--t, 3s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-bounce-off {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: translateX(var(--dx, -10px)) rotate(-6deg);
+  }
+  42% {
+    transform: translateX(var(--dx, -10px));
+  }
+  55% {
+    transform: translate(4px, -3px) rotate(12deg);
+  }
+  70% {
+    transform: none;
+  }
+}
+
+/* Pfeil fliegt ins Ziel und wackelt nach */
+.ill .i-shoot {
+  animation: ill-shoot var(--t, 4.5s) var(--d, 0s) ease-in infinite both;
+}
+@keyframes ill-shoot {
+  0%,
+  66% {
+    transform: none;
+    opacity: 1;
+  }
+  72% {
+    transform: none;
+    opacity: 0;
+  }
+  73% {
+    transform: translate(var(--dx, 16px), var(--dy, -16px));
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  86% {
+    transform: none;
+  }
+  90% {
+    transform: rotate(5deg);
+  }
+  95% {
+    transform: rotate(-2deg);
+  }
+}
+
+/* Zwei Seiten im Wechsel (z. B. 0/1, Frage/Antwort). Seite b ist ohne Animation verborgen. */
+.ill .i-flip-a {
+  animation: ill-flip-a var(--t, 4s) var(--d, 0s) ease-in-out infinite both;
+}
+.ill .i-flip-b {
+  transform: scaleX(0);
+  animation: ill-flip-b var(--t, 4s) var(--d, 0s) ease-in-out infinite both;
+}
+@keyframes ill-flip-a {
+  0%,
+  40% {
+    transform: none;
+  }
+  50%,
+  90% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes ill-flip-b {
+  0%,
+  50% {
+    transform: scaleX(0);
+  }
+  60%,
+  80% {
+    transform: none;
+  }
+  90%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+/* Haken neu zeichnen (Element braucht pathLength="1") */
+.ill .i-redraw {
+  stroke-dasharray: 1;
+  animation: ill-redraw var(--t, 4s) var(--d, 0s) ease-out infinite both;
+}
+@keyframes ill-redraw {
+  0%,
+  70% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  78% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  79% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  80% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Einmaliger Auftritt ---------- */
+
+.ill .e-pop {
+  animation: ill-pop 0.6s var(--d, 0s) cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes ill-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+.ill .e-rise {
+  animation: ill-rise 0.6s var(--d, 0s) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes ill-rise {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+.ill .e-draw {
+  stroke-dasharray: 1;
+  animation: ill-draw 0.8s var(--d, 0s) ease-out both;
+}
+@keyframes ill-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ---------- Steuerung ---------- */
+
+/* „Bei Hover“: Schleifen stehen still, bis die Karte (.group) berührt oder fokussiert wird */
+.ill[data-anim='hover'] [class*='i-'] {
+  animation-play-state: paused;
+}
+.group:is(:hover, :focus-visible, :focus-within) .ill[data-anim='hover'] [class*='i-'],
+.ill[data-anim='hover']:hover [class*='i-'] {
+  animation-play-state: running;
+}
+/* Ohne Maus (Handy, Tablet) laufen sie immer */
+@media (hover: none) {
+  .ill[data-anim='hover'] [class*='i-'] {
+    animation-play-state: running;
+  }
+}
+
+/* Still: Lernmodus „Fokus“, „Bewegung reduzieren“ in der App oder im System */
+.ill.is-still *,
+.reduce-motion .ill * {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ill * {
+    animation: none !important;
+  }
+}

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { ArrowRight, Binary, HardDrive, Layers, Network, NotebookPen, Play, Shuffle, Sparkles, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { ALL_QUESTIONS, PARTS, getSubtopic } from '@/content';
 import { Button, ButtonLink, Card, PageHeader, ProgressBar, Segmented, SectionTitle } from '@/components/ui';
 import { useProgress } from '@/stores/progress';
@@ -8,9 +8,15 @@ import { dueCardKeys, openMistakeKeys } from '@/lib/progress';
 import { TRAINERS, type TrainerId } from '@/lib/trainers';
 import { fmt, todayISO } from '@/lib/dates';
 import { cn } from '@/lib/cn';
+import { Illustration, IllustrationTile } from '@/illustrations/Illustration';
+import { topicIllustration, type IllustrationName } from '@/illustrations/registry';
 import { MODELS } from './models';
 
-const TRAINER_ICON: Record<TrainerId, LucideIcon> = { zahlensysteme: Binary, subnetting: Network, speicher: HardDrive };
+const TRAINER_ART: Record<TrainerId, IllustrationName> = {
+  zahlensysteme: 'zahlen-einheiten',
+  subnetting: 'netzwerke',
+  speicher: 'software-betrieb',
+};
 
 export function PracticePage() {
   const progress = useProgress();
@@ -32,12 +38,13 @@ export function PracticePage() {
         kicker="Üben"
         title="Üben & Wiederholen"
         subtitle="Kurz und oft schlägt lang und selten: Ein paar Minuten am Tag reichen, damit Gelerntes bis zur Prüfung bleibt."
+        illustration={<Illustration name="ueben" backdrop className="size-24 sm:size-36" />}
       />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Wiederholen */}
         <Card className="flex flex-col p-5">
-          <CardHead icon={Layers} title="Lernkarten wiederholen" tone="primary" />
+          <CardHead art="wiederholen" title="Lernkarten wiederholen" />
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-4xl font-semibold tabular-nums">{due}</span>
             <span className="text-sm text-fg-muted">{due === 1 ? 'Karte fällig' : 'Karten fällig'}</span>
@@ -62,7 +69,7 @@ export function PracticePage() {
 
         {/* Fehlerheft */}
         <Card className="flex flex-col p-5">
-          <CardHead icon={NotebookPen} title="Fehlerheft" tone="warning" />
+          <CardHead art="fehlerheft" title="Fehlerheft" />
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-4xl font-semibold tabular-nums">{mistakes}</span>
             <span className="text-sm text-fg-muted">{mistakes === 1 ? 'offene Frage' : 'offene Fragen'}</span>
@@ -99,14 +106,11 @@ export function PracticePage() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {TRAINERS.map((t) => {
             const stat = progress.trainers[t.id];
-            const Icon = TRAINER_ICON[t.id];
             return (
-              <Link key={t.id} to={`/ueben/rechnen/${t.id}`} className="group">
+              <Link key={t.id} to={`/ueben/rechnen/${t.id}`} className="group part-2">
                 <Card className="flex h-full flex-col p-5 transition-colors group-hover:border-border-strong">
                   <div className="flex items-center gap-3">
-                    <span className="flex size-10 items-center justify-center rounded-xl bg-p2-soft text-p2-ink">
-                      <Icon className="size-5" aria-hidden />
-                    </span>
+                    <IllustrationTile name={TRAINER_ART[t.id]} size="md" />
                     <span className="font-semibold">{t.title}</span>
                   </div>
                   <p className="mt-3 flex-1 text-sm text-fg-muted">{t.description}</p>
@@ -139,35 +143,31 @@ export function PracticePage() {
           Zum Ausprobieren und Begreifen: Klick dich durch die wichtigsten Modelle der Prüfung – so oft du willst.
         </p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {MODELS.map((m) => (
-            <Link key={m.id} to={`/ueben/modell/${m.id}`} className={cn('group', `part-${m.part}`)}>
-              <Card className="flex h-full flex-col p-4 transition-colors group-hover:border-border-strong">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-part-ink">
-                  <Sparkles className="size-3.5" aria-hidden />
-                  Teil {m.part}
-                </span>
-                <span className="mt-1 font-medium">{m.title}</span>
-                <span className="mt-1 text-sm text-fg-muted">{m.text}</span>
-              </Card>
-            </Link>
-          ))}
+          {MODELS.map((m) => {
+            const topic = getSubtopic(m.subtopicId)?.topic;
+            return (
+              <Link key={m.id} to={`/ueben/modell/${m.id}`} className={cn('group', `part-${m.part}`)}>
+                <Card className="flex h-full flex-col p-4 transition-colors group-hover:border-border-strong">
+                  <div className="flex items-center gap-3">
+                    <IllustrationTile name={topic ? topicIllustration(topic) : 'thema'} size="sm" />
+                    <span className="text-xs font-medium text-part-ink">Teil {m.part}</span>
+                  </div>
+                  <span className="mt-3 font-medium">{m.title}</span>
+                  <span className="mt-1 text-sm text-fg-muted">{m.text}</span>
+                </Card>
+              </Link>
+            );
+          })}
         </div>
       </section>
     </div>
   );
 }
 
-function CardHead({ icon: Icon, title, tone }: { icon: LucideIcon; title: string; tone: 'primary' | 'warning' | 'part' }) {
-  const t = {
-    primary: 'bg-primary-soft text-primary-ink',
-    warning: 'bg-warning-soft text-warning-ink',
-    part: 'bg-p3-soft text-p3-ink',
-  }[tone];
+function CardHead({ art, title, part }: { art: IllustrationName; title: string; part?: 1 | 2 | 3 }) {
   return (
-    <div className="flex items-center gap-3">
-      <span className={cn('flex size-10 items-center justify-center rounded-xl', t)}>
-        <Icon className="size-5" aria-hidden />
-      </span>
+    <div className={cn('flex items-center gap-3', part && `part-${part}`)}>
+      <IllustrationTile name={art} size="md" animate="loop" />
       <h2 className="font-semibold">{title}</h2>
     </div>
   );
@@ -184,7 +184,7 @@ function MixCard() {
   const toggle = (n: number) => setParts((p) => (p.includes(n) ? (p.length > 1 ? p.filter((x) => x !== n) : p) : [...p, n].sort()));
   return (
     <Card className="flex flex-col p-5">
-      <CardHead icon={Shuffle} title="Gemischtes Quiz" tone="part" />
+      <CardHead art="quiz" title="Gemischtes Quiz" part={3} />
       <p className="mt-4 text-sm text-fg-muted">
         Fragen aus verschiedenen Themen durcheinander – wie in der Prüfung. Anstrengender, aber es bleibt mehr hängen.
       </p>

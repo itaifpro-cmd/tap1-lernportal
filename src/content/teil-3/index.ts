@@ -14,14 +14,12 @@ export const teil3: Part = {
   motto: 'Absichern & übergeben',
   summary: 'Systeme absichern, Daten schützen und sichern, Qualität prüfen und sauber übergeben.',
   color: 'p3',
-  icon: 'shield-check',
   status: 'platzhalter',
   topics: [
     {
       id: 'it-sicherheit',
       title: 'IT-Sicherheit',
       summary: 'Schutzziele, typische Angriffe und passende Gegenmaßnahmen.',
-      icon: 'shield',
       subtopics: [
         schutzziele,
         geplant(
@@ -48,14 +46,12 @@ export const teil3: Part = {
       id: 'datenschutz',
       title: 'Datenschutz',
       summary: 'Personenbezogene Daten rechtssicher verarbeiten.',
-      icon: 'file-lock',
       subtopics: [dsgvo, tom],
     },
     {
       id: 'datensicherung',
       title: 'Datensicherung & Verfügbarkeit',
       summary: 'Daten sichern, Ausfälle abfedern und Verfügbarkeit berechnen.',
-      icon: 'database-backup',
       subtopics: [
         backup,
         geplant('raid', 'RAID-Systeme', 'RAID 0, 1, 5, 6 und 10: Funktion, Ausfallsicherheit und Nettokapazität.', {
@@ -71,7 +67,6 @@ export const teil3: Part = {
       id: 'qualitaet',
       title: 'Qualität & Übergabe',
       summary: 'Qualität sichern, testen und den Arbeitsplatz professionell übergeben.',
-      icon: 'badge-check',
       subtopics: [
         qmPdca,
         geplant('testverfahren', 'Testverfahren', 'Black-Box, White-Box und Teststufen vom Modultest bis zur Abnahme.', {

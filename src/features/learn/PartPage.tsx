@@ -1,13 +1,14 @@
 import { Link, useParams } from 'react-router';
 import { ArrowRight, CircleCheckBig } from 'lucide-react';
 import { getPart, topicHref } from '@/content';
-import { contentIcon } from '@/components/icons';
 import { Card, ProgressBar, ProgressRing, StatusBadge } from '@/components/ui';
+import { Illustration, IllustrationTile } from '@/illustrations/Illustration';
+import { partIllustration, topicIllustration } from '@/illustrations/registry';
 import { useProgress } from '@/stores/progress';
 import { partProgress, subtopicState, topicProgress } from '@/lib/progress';
 import { cn } from '@/lib/cn';
 import { NotFound } from '@/features/info/NotFound';
-import { Breadcrumbs, PartIcon } from './shared';
+import { Breadcrumbs } from './shared';
 
 export function PartPage() {
   const { partId } = useParams();
@@ -15,16 +16,15 @@ export function PartPage() {
   const progress = useProgress();
   if (!part) return <NotFound />;
   const agg = partProgress(progress, part);
-  const Icon = contentIcon(part.icon);
 
   return (
     <div className={`part-${part.number}`}>
       <Breadcrumbs items={[{ label: 'Lernen', to: '/lernen' }, { label: `Teil ${part.number}` }]} />
 
       <header className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-4">
-          <PartIcon icon={Icon} size="lg" />
-          <div>
+        <div className="flex items-center gap-4 sm:gap-6">
+          <Illustration name={partIllustration(part)} backdrop className="-my-3 size-24 shrink-0 sm:size-32" />
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-part-ink">
               Teil {part.number} · {part.motto}
               <StatusBadge status={part.status} />
@@ -37,7 +37,7 @@ export function PartPage() {
           <ProgressRing value={agg.fraction} size={72} stroke={7} label={`Fortschritt Teil ${part.number}`}>
             <span className="text-sm font-semibold tabular-nums">{Math.round(agg.fraction * 100)} %</span>
           </ProgressRing>
-          <span className="text-sm text-fg-muted">
+          <span className="text-sm whitespace-nowrap text-fg-muted">
             {agg.doneSubtopics}/{agg.totalSubtopics} Unterthemen
           </span>
         </div>
@@ -47,7 +47,6 @@ export function PartPage() {
         {part.topics.map((topic, i) => {
           const t = topicProgress(progress, topic);
           const complete = t.totalUnits > 0 && t.doneUnits === t.totalUnits;
-          const TIcon = contentIcon(topic.icon);
           const available = topic.subtopics.filter((s) => subtopicState(progress, s) !== 'folgt').length;
           return (
             <li key={topic.id}>
@@ -55,7 +54,7 @@ export function PartPage() {
                 <Card className="flex flex-col gap-4 p-5 transition-colors group-hover:border-border-strong sm:flex-row sm:items-center">
                   <div className="flex min-w-0 flex-1 items-start gap-4">
                     <div className="relative">
-                      <PartIcon icon={TIcon} />
+                      <IllustrationTile name={topicIllustration(topic)} size="lg" />
                       <span className="absolute -top-1.5 -left-1.5 flex size-5 items-center justify-center rounded-full border border-border bg-surface text-[11px] font-semibold text-fg-muted tabular-nums">
                         {i + 1}
                       </span>

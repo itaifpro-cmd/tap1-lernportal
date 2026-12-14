@@ -14,14 +14,12 @@ export const teil2: Part = {
   motto: 'Einrichten & vernetzen',
   summary: 'Hardware auswählen, Systeme einrichten, Netzwerke verstehen und Daten berechnen.',
   color: 'p2',
-  icon: 'monitor',
   status: 'platzhalter',
   topics: [
     {
       id: 'hardware',
       title: 'Hardware & Arbeitsplatz',
       summary: 'Komponenten, Schnittstellen und ein gesunder, sparsamer Arbeitsplatz.',
-      icon: 'cpu',
       subtopics: [
         geplant('pc-komponenten', 'PC-Komponenten', 'CPU, RAM, Mainboard und Massenspeicher – was steckt drin und worauf kommt es an?', {
           relevance: 'hoch',
@@ -44,14 +42,12 @@ export const teil2: Part = {
       id: 'zahlen-einheiten',
       title: 'Zahlensysteme & Einheiten',
       summary: 'Binär und hexadezimal rechnen, Speichergrößen umrechnen, Datenmengen berechnen.',
-      icon: 'binary',
       subtopics: [zahlensysteme, speichereinheiten, berechnungen],
     },
     {
       id: 'netzwerke',
       title: 'Netzwerke',
       summary: 'Schichtenmodelle, IP-Adressen und die wichtigsten Netzwerkdienste.',
-      icon: 'network',
       subtopics: [
         osiModell,
         ipv4Subnetting,
@@ -65,7 +61,6 @@ export const teil2: Part = {
       id: 'software-betrieb',
       title: 'Betriebssysteme, Software & Cloud',
       summary: 'Systeme installieren, Rechte vergeben, virtualisieren und Lizenzen verstehen.',
-      icon: 'app-window',
       subtopics: [
         geplant(
           'betriebssysteme',
@@ -88,7 +83,6 @@ export const teil2: Part = {
       id: 'programmierung',
       title: 'Programmierung & Daten',
       summary: 'Algorithmen darstellen und Daten strukturiert speichern.',
-      icon: 'code',
       subtopics: [
         geplant(
           'algorithmen',

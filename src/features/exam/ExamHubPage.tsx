@@ -5,8 +5,6 @@ import {
   Calculator,
   ChevronRight,
   Clock,
-  FileText,
-  FolderOpen,
   GraduationCap,
   ListChecks,
   Percent,
@@ -24,6 +22,7 @@ import { useSettings } from '@/stores/settings';
 import { useCountdown } from '@/layout/useCountdown';
 import { fmt } from '@/lib/dates';
 import type { LucideIcon } from 'lucide-react';
+import { Illustration, IllustrationTile } from '@/illustrations/Illustration';
 import { GradeChip, formatPoints } from './shared';
 
 export function ExamHubPage() {
@@ -47,6 +46,7 @@ export function ExamHubPage() {
         kicker={`${EXAM.short} · ${EXAM.name}`}
         title="Prüfung"
         subtitle="Alles für den Prüfungstag: Ablauf, Probeklausuren unter Echtbedingungen und deine eigenen alten Prüfungen."
+        illustration={<Illustration name="pruefung" backdrop className="size-24 sm:size-36" />}
       />
 
       {/* Auf einen Blick */}
@@ -92,11 +92,9 @@ export function ExamHubPage() {
             const g = best ? gradeFor(best.points, best.max) : undefined;
             const max = exam.tasks.reduce((s, t) => s + t.subtasks.reduce((x, st) => x + st.points, 0), 0);
             return (
-              <Card key={exam.id} className="flex flex-col p-5">
+              <Card key={exam.id} className="group flex flex-col p-5">
                 <div className="flex items-start justify-between gap-3">
-                  <span className="flex size-11 items-center justify-center rounded-2xl bg-primary-soft text-primary-ink">
-                    <FileText className="size-5" aria-hidden />
-                  </span>
+                  <IllustrationTile name="probeklausur" size="lg" />
                   <StatusBadge status={exam.status} />
                 </div>
                 <h3 className="mt-4 font-semibold">{exam.title}</h3>
@@ -137,9 +135,7 @@ export function ExamHubPage() {
             to="/pruefung/archiv"
             className="card group flex flex-col p-5 transition-colors hover:border-border-strong"
           >
-            <span className="flex size-11 items-center justify-center rounded-2xl bg-surface-2 text-fg-muted">
-              <FolderOpen className="size-5" aria-hidden />
-            </span>
+            <IllustrationTile name="archiv" size="lg" />
             <h3 className="mt-4 font-semibold">Alte Prüfungen (lokal)</h3>
             <p className="mt-1 flex-1 text-sm text-fg-muted">
               Verknüpfe einen Ordner mit deinen Prüfungs-PDFs. Die Dateien bleiben auf deinem Gerät – nichts wird

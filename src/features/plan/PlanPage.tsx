@@ -38,6 +38,7 @@ import {
   type PlanDay,
 } from '@/lib/planner';
 import { describeItem, nextPlannedItem, plannerUnits, usePlan } from './usePlan';
+import { Illustration } from '@/illustrations/Illustration';
 import { RoleBadge, TodayCard } from './TodayCard';
 import { planToIcs } from './ics';
 import { SAVE_FAILED, saveFile } from '@/lib/download';
@@ -83,6 +84,7 @@ function PlanIntro() {
         kicker="Lernplan"
         title="Dein persönlicher Lernplan"
         subtitle="Einmal einrichten, dann weißt du jeden Tag, was dran ist – bis zur Prüfung am Stück durchdacht."
+        illustration={<Illustration name="lernplan" backdrop className="size-24 sm:size-36" />}
       />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <Card className="p-6 sm:p-8">

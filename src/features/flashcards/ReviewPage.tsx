@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
-import { CalendarCheck, Repeat } from 'lucide-react';
 import { getCard, getSubtopic } from '@/content';
 import { FocusTopBar } from '@/components/FocusTopBar';
 import { ButtonLink, EmptyState, ProgressBar } from '@/components/ui';
+import { Illustration } from '@/illustrations/Illustration';
 import { useProgress } from '@/stores/progress';
 import { dueCardKeys } from '@/lib/progress';
 import { fmt, todayISO } from '@/lib/dates';
@@ -46,7 +46,7 @@ export function ReviewPage() {
       <div className="min-h-dvh">
         <FocusTopBar closeTo="/ueben" title="Wiederholung" subtitle="Abgeschlossen" />
         <UnitComplete
-          icon={CalendarCheck}
+          art="wiederholen"
           title="Wiederholung erledigt!"
           text={
             more > 0
@@ -67,7 +67,7 @@ export function ReviewPage() {
       <div className="min-h-dvh">
         <FocusTopBar closeTo="/ueben" title="Wiederholung" />
         <EmptyState
-          icon={Repeat}
+          art={<Illustration name="pause" backdrop className="size-40" />}
           title="Nichts fällig – sehr gut!"
           text={
             nextDue

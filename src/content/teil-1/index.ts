@@ -14,14 +14,12 @@ export const teil1: Part = {
   motto: 'Planen & beraten',
   summary: 'Kundenwünsche verstehen, Projekte planen, Angebote vergleichen und wirtschaftlich entscheiden.',
   color: 'p1',
-  icon: 'briefcase',
   status: 'platzhalter',
   topics: [
     {
       id: 'unternehmen-markt',
       title: 'Unternehmen & Markt',
       summary: 'Wie dein Betrieb aufgestellt ist und welche Einflüsse von außen wirken.',
-      icon: 'target',
       subtopics: [
         umfeldanalyse,
         geplant(
@@ -42,14 +40,12 @@ export const teil1: Part = {
       id: 'kundenberatung',
       title: 'Kundengespräch & Anforderungen',
       summary: 'Bedarfe im Gespräch ermitteln und sauber dokumentieren.',
-      icon: 'messages',
       subtopics: [kommunikation, fragetechniken, lastenheftPflichtenheft],
     },
     {
       id: 'projektmanagement',
       title: 'Projektmanagement',
       summary: 'Projekte erkennen, planen und steuern – klassisch und agil.',
-      icon: 'kanban',
       subtopics: [
         geplant(
           'projekt-grundlagen',
@@ -75,7 +71,6 @@ export const teil1: Part = {
       id: 'beschaffung',
       title: 'Beschaffung & Wirtschaftlichkeit',
       summary: 'Angebote vergleichen, Preise kalkulieren und die passende Finanzierung wählen.',
-      icon: 'calculator',
       subtopics: [
         nutzwertanalyse,
         geplant(

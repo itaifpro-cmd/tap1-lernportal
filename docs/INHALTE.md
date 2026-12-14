@@ -68,6 +68,37 @@ Ein neues Diagramm wird in `src/diagrams/registry.tsx` registriert. Soll es unte
 Modelle** erscheinen, kommt es zusätzlich in die Liste `MODELS` in `src/features/practice/models.ts`
 (mit Teil und passendem Unterthema).
 
+## Illustrationen
+
+Teile, Themen und die Bereiche der App zeigen animierte Vektor-Illustrationen statt Icons. Sie liegen
+in `src/illustrations/` und sind in `registry.ts` eingetragen.
+
+- **Zuordnung über die id.** Teil `teil-2` bekommt die Szene `teil-2`, Thema `netzwerke` die Szene
+  `netzwerke`. Soll ein Thema ein anderes Bild nutzen, setzt du `illustration: '<name>'` im Thema.
+- **Ohne passende Szene** erscheint das Buch `thema`. `npm run inhalte` listet solche Themen auf.
+  Ein Name, den es nicht gibt, lässt den Test scheitern. Jeder Teil braucht eine eigene Szene.
+- **Beim Ersetzen:** Bleibt ein Thema inhaltlich gleich, behält es seine id und damit sein Bild.
+  Neue Themen bekommen eine neue Szene oder ein `illustration`-Feld mit einem passenden Namen.
+- Alle Szenen zeigt die **Illustrations-Galerie** unter `/illustrationen` (Einstellungen → Mehr),
+  mit Schaltern für Animation, Hintergrund und kleine Größe.
+
+| Gruppe    | Namen                                                                                          |
+| --------- | ---------------------------------------------------------------------------------------------- |
+| Teile     | `teil-1`, `teil-2`, `teil-3`                                                                   |
+| Themen    | `unternehmen-markt`, `kundenberatung`, `projektmanagement`, `beschaffung`, `hardware`,         |
+|           | `zahlen-einheiten`, `netzwerke`, `software-betrieb`, `programmierung`, `it-sicherheit`,        |
+|           | `datenschutz`, `datensicherung`, `qualitaet`, `thema` (Ersatz)                                 |
+| Einheiten | `lektion`, `karten`, `quiz`, `wiederholen`                                                     |
+| Bereiche  | `start-morgen`, `start-tag`, `start-abend`, `lernen`, `ueben`, `fehlerheft`, `pruefung`,       |
+|           | `probeklausur`, `archiv`, `lernplan`                                                           |
+| Zustände  | `geschafft`, `pause`, `baustelle`, `nicht-gefunden`                                            |
+
+Eine neue Szene ist eine React-Komponente in `src/illustrations/scenes/` (SVG 120 × 120, Boden bei
+y ≈ 104). Farben kommen aus `C` in `kit.tsx` und folgen damit der Teilfarbe sowie Hell und Dunkel.
+Bewegung kommt über die Klassen `i-*` (Schleife) und `e-*` (Auftritt) aus `illustrations.css`, die
+Werte setzt `m({ d, t, o, dx, dy, r, s })`. Danach in `registry.ts` eintragen und in der Galerie hell
+und dunkel ansehen.
+
 ## Rechentrainer
 
 Die Aufgaben werden erzeugt, nicht geschrieben: `src/lib/trainers.ts` enthält Zahlensysteme, Subnetting

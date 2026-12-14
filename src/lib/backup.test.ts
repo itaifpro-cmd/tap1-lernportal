@@ -13,6 +13,7 @@ const progress: ProgressData = {
   exams: [{ id: 'a', examId: 'probe-1', date: '2026-12-03', points: 70, max: 100, perTask: [20, 15, 20, 15], durationSec: 4800 }],
   archive: [],
   trainers: { subnetting: { best: 80, sessions: 2, lastAt: '2026-12-03T09:00:00.000Z' } },
+  kann: { 'ziel:osi-modell:1abc': '2026-12-03T09:30:00.000Z', 'liste:lf5-lj1:p01': '2026-12-04T09:30:00.000Z' },
   last: { href: '/lernen/teil-2', title: 'OSI-Modell', at: '2026-12-03T09:00:00.000Z' },
 };
 
@@ -29,7 +30,7 @@ describe('Sicherung', () => {
     expect(r.backup.settings).toEqual(settings);
     expect(r.backup.plan).toEqual(plan);
     expect(r.backup.exportedAt).toBe('2026-12-12T08:00:00.000Z');
-    expect(summarizeBackup(r.backup)).toEqual({ lessons: 1, decks: 1, quizzes: 1, cards: 1, exams: 1, days: 1, hasPlan: true });
+    expect(summarizeBackup(r.backup)).toEqual({ lessons: 1, decks: 1, quizzes: 1, cards: 1, exams: 1, days: 1, kann: 2, hasPlan: true });
   });
 
   it('lehnt fremde, kaputte und neuere Dateien ab', () => {
@@ -50,6 +51,7 @@ describe('Sicherung', () => {
           cards: { a: { box: 1, due: 'morgen', reviews: 0, lapses: 0 } },
           activity: { 'kein-datum': { minutes: 1, units: 0, cards: 0, questions: 0 } },
           exams: [{ id: 'x' }, 'quatsch'],
+          kann: { 'ziel:a:1': '2026-12-01T10:00:00.000Z', 'ziel:b:2': 5, fremd: 'x', 'liste:x:y': { a: 1 } },
           markSlide: 'überschreibt keine Funktion',
           last: { href: 'https://example.com', title: 'x', at: 'y' },
         },
@@ -64,6 +66,7 @@ describe('Sicherung', () => {
     expect(p.cards).toEqual({});
     expect(p.activity).toEqual({});
     expect(p.exams).toEqual([]);
+    expect(p.kann).toEqual({ 'ziel:a:1': '2026-12-01T10:00:00.000Z' });
     expect(p.last).toBeUndefined();
     expect('markSlide' in p).toBe(false);
     expect(r.backup.settings).toEqual({ learnMode: 'fokus' });

@@ -14,6 +14,8 @@ import { NotFound } from '@/features/info/NotFound';
 import { Breadcrumbs, LernfeldBadges, RelevanceBadge } from './shared';
 import { UnitTile } from './unitTile';
 import { MediaList } from './MediaList';
+import { KannRow, KannZaehler } from './kann';
+import { zieleOf, zielKey } from '@/lib/kann';
 
 export function TopicPage() {
   const { partId, topicId } = useParams();
@@ -131,13 +133,16 @@ export function TopicPage() {
                     <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg text-sm font-medium text-fg-muted hover:text-fg [&::-webkit-details-marker]:hidden">
                       <Target className="size-4" aria-hidden />
                       Lernziele
+                      <KannZaehler
+                        done={s.goals.filter((g) => !!progress.kann[zielKey(s.id, g)]).length}
+                        total={s.goals.length}
+                      />
                       <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
                     </summary>
-                    <ul className="mt-2 space-y-1 pl-6 text-sm text-fg-muted">
-                      {s.goals.map((g) => (
-                        <li key={g} className="list-disc marker:text-fg-subtle">
-                          {g}
-                        </li>
+                    <p className="mt-2 text-xs text-fg-subtle">Hak ab, was du schon kannst. Das zählt für die Kann-Liste deines Lernfelds.</p>
+                    <ul className="mt-1 -ml-2">
+                      {zieleOf(entry).map((e) => (
+                        <KannRow key={e.key} eintrag={e} />
                       ))}
                     </ul>
                   </details>

@@ -651,3 +651,76 @@ export function Thema() {
     </g>
   );
 }
+
+/** Kann-Liste: Liste mit Haken, daneben jemand, der sich freut („Kann ich!“) */
+export function KannListe() {
+  const rows = [
+    { y: 44, w: [24, 16], state: 'done' },
+    { y: 58, w: [19, 22], state: 'done' },
+    { y: 72, w: [25, 12], state: 'now' },
+    { y: 86, w: [17, 14], state: 'open' },
+  ] as const;
+  return (
+    <g>
+      <Shadow rx={50} />
+      <rect x={10} y={18} width={54} height={80} rx={7} fill={C.paper} />
+      <path d="M10 25a7 7 0 0 1 7-7h40a7 7 0 0 1 7 7v7H10Z" fill={C.main} />
+      <rect x={17} y={23.3} width={22} height={3.6} rx={1.8} fill={C.paper} fillOpacity={0.85} />
+      {rows.map((r, i) => (
+        <g key={r.y}>
+          <circle cx={20} cy={r.y} r={4.8} fill={r.state === 'done' ? C.good : C.tint} />
+          {r.state === 'done' && (
+            <path
+              d={`M17.7 ${r.y}l1.6 1.7 3.1-3.5`}
+              fill="none"
+              stroke="#fff"
+              strokeWidth={1.9}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          )}
+          {r.state === 'now' && (
+            <path
+              className="i-redraw"
+              style={m({ t: 4, d: 0.4 })}
+              pathLength={1}
+              d={`M17.7 ${r.y}l1.6 1.7 3.1-3.5`}
+              fill="none"
+              stroke={C.good}
+              strokeWidth={2.2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          )}
+          <rect x={29} y={r.y - 3.8} width={r.w[0]} height={3.4} rx={1.7} fill={C.paper2} />
+          <rect x={29} y={r.y + 1.4} width={r.w[1]} height={2.8} rx={1.4} fill={C.paper2} fillOpacity={0.7} />
+          {i < 3 && <rect x={14} y={r.y + 6.6} width={44} height={0.8} fill={C.paper2} fillOpacity={0.6} />}
+        </g>
+      ))}
+      <path d="M70 105c0-14 8.5-22.5 20-22.5S110 91 110 105Z" fill={C.main} />
+      <path d="M85.5 82.5h9v4a4.5 4.5 0 0 1-9 0Z" fill={C.skin3} />
+      <g className="i-sway" style={m({ r: 9, t: 2.6 })}>
+        <circle cx={103} cy={90} r={30} fill="none" />
+        <path d="M103 90 109 66" stroke={C.main} strokeWidth={7.5} strokeLinecap="round" />
+        <circle cx={109.6} cy={62.5} r={4.6} fill={C.skin3} />
+      </g>
+      <circle cx={90} cy={70.5} r={10.5} fill={C.skin3} />
+      <path
+        d="M79.7 69.8c-1.1-9.1 4.5-14.1 10.9-14.1 6.8 0 11.5 4.6 10.6 11.2-2.9-4.1-8.2-5.8-13.3-4.7-3.4.7-6.3 3.3-8.2 7.6Z"
+        fill={C.ink}
+      />
+      <path d="M86 74.5q4 3.4 8 0" fill="none" stroke={C.ink} strokeWidth={1.5} strokeLinecap="round" />
+      <g className="e-pop" style={m({ d: 0.3, o: 'center bottom' })}>
+        <g className="i-float" style={m({ t: 4 })}>
+          <rect x={62} y={30} width={42} height={16} rx={8} fill={C.accent} />
+          <path d="M83 45.5 86.5 52 89.5 45.5Z" fill={C.accent} />
+          <text x={83} y={40.7} textAnchor="middle" fontSize={7.6} fontWeight={800} fill={C.ink}>
+            Kann ich!
+          </text>
+        </g>
+      </g>
+      <Sparkle x={70} y={16} size={4.5} d={0.4} />
+      <Sparkle x={114} y={40} size={3.2} d={1.3} />
+    </g>
+  );
+}

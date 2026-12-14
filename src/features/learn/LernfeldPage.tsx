@@ -13,6 +13,7 @@ import { NotFound } from '@/features/info/NotFound';
 import { Breadcrumbs, RelevanceBadge } from './shared';
 import { UnitTile } from './unitTile';
 import { MediaList } from './MediaList';
+import { KannListeKarte } from './kann';
 
 export function LernfeldPage() {
   const { lfId } = useParams();
@@ -71,6 +72,8 @@ export function LernfeldPage() {
           </span>
         </div>
       </header>
+
+      <KannListeKarte lf={lf} className="mb-8" />
 
       {entries.length === 0 && (
         <Card className="mb-6 flex items-center gap-3 p-5 text-sm text-fg-muted">

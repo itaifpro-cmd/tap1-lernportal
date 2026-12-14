@@ -80,6 +80,8 @@ export interface ProgressData {
   exams: ExamAttempt[];
   archive: ArchiveAttempt[];
   trainers: Record<string, TrainerStat>;
+  /** Kann-Listen: abgehakte Punkte („kann ich“), Schlüssel siehe src/lib/kann.ts, Wert = Zeitstempel */
+  kann: Record<string, string>;
   last?: LastVisited;
 }
 
@@ -100,6 +102,7 @@ interface ProgressActions {
   addArchiveAttempt: (a: Omit<ArchiveAttempt, 'id' | 'date'>) => void;
   recordTrainer: (trainerId: string, percent: number, minutes: number) => void;
   setLast: (l: Omit<LastVisited, 'at'>) => void;
+  toggleKann: (key: string) => void;
   importData: (data: Partial<ProgressData>) => void;
   reset: () => void;
 }
@@ -116,6 +119,7 @@ const EMPTY: ProgressData = {
   exams: [],
   archive: [],
   trainers: {},
+  kann: {},
   last: undefined,
 };
 
@@ -266,16 +270,28 @@ export const useProgress = create<ProgressState>()(
 
       setLast: (l) => set({ last: { ...l, at: new Date().toISOString() } }),
 
+      toggleKann: (key) => {
+        const next = { ...get().kann };
+        if (next[key]) delete next[key];
+        else next[key] = new Date().toISOString();
+        set({ kann: next });
+      },
+
       importData: (data) => set({ ...EMPTY, ...data }),
 
       reset: () => set({ ...EMPTY }),
     }),
     {
       name: 'ap1:progress',
-      version: 1,
+      version: 2,
+      // v1 → v2: Haken der Kann-Listen (`kann`) kommen leer dazu, alles andere bleibt.
+      migrate: (persisted) => {
+        const s: ProgressData = { ...EMPTY, ...(persisted as Partial<ProgressData>) };
+        return { ...s, last: s.last };
+      },
       partialize: (s) => {
-        const { lessons, decks, cards, quizzes, mistakes, activity, exams, archive, trainers, last } = s;
-        return { lessons, decks, cards, quizzes, mistakes, activity, exams, archive, trainers, last };
+        const { lessons, decks, cards, quizzes, mistakes, activity, exams, archive, trainers, kann, last } = s;
+        return { lessons, decks, cards, quizzes, mistakes, activity, exams, archive, trainers, kann, last };
       },
     },
   ),

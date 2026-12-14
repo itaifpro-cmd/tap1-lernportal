@@ -15,6 +15,8 @@ Vite + React 19 + TypeScript + Tailwind 4. Daten bleiben lokal, gehostet wird au
   Fehlerheft hängen an `subtopicId`, `cardId` und `questionId`.
 - Nach dem Ersetzen `npm run inhalte` ausführen und `docs/INHALTE.md` aktuell halten (Diagramme, Modelle).
 - Neue Testdaten immer als `platzhalter` markieren. In der App bekommen sie dann ein gelbes Abzeichen.
+- Kann-Listen der Schule kommen namensfrei nach `src/content/kannlisten.ts` (feste ids, Regeln in
+  `docs/INHALTE.md` unter „Kann-Listen“).
 
 ## Grenzen
 

@@ -75,6 +75,13 @@ describe('Inhalte', () => {
     }
   });
 
+  it('hat je Unterthema eindeutige Lernziele (daran hängen die Haken der Kann-Listen)', () => {
+    for (const e of ALL_SUBTOPICS) {
+      const goals = (e.subtopic.goals ?? []).map((g) => g.trim().replace(/\s+/g, ' ').toLowerCase());
+      expect(new Set(goals).size, `${e.subtopic.id}: Lernziel doppelt`).toBe(goals.length);
+    }
+  });
+
   it('hat gültige Folien, Karten und Fragen', () => {
     for (const { subtopic: s } of ALL_SUBTOPICS) {
       s.lesson?.slides.forEach((slide, i) => {

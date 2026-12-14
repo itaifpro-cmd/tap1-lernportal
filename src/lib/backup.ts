@@ -71,6 +71,16 @@ function recordOf<T>(x: unknown, valid: (v: Obj) => boolean, validKey: (k: strin
   return out;
 }
 
+/** Behält nur Einträge mit einem Text als Wert (z. B. Zeitstempel). */
+function stampsOf(x: unknown, validKey: (k: string) => boolean = () => true): Record<string, string> {
+  if (!isObj(x)) return {};
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(x)) {
+    if (validKey(k) && isStr(v)) out[k] = v;
+  }
+  return out;
+}
+
 function listOf<T>(x: unknown, valid: (v: Obj) => boolean): T[] {
   return Array.isArray(x) ? (x.filter((v) => isObj(v) && valid(v)) as T[]) : [];
 }
@@ -106,6 +116,7 @@ export function sanitizeProgress(x: unknown): ProgressData {
     exams: listOf<ExamAttempt>(p.exams, validExam),
     archive: listOf<ArchiveAttempt>(p.archive, validArchive),
     trainers: recordOf<TrainerStat>(p.trainers, validTrainer),
+    kann: stampsOf(p.kann, (k) => k.length <= 200 && /^(liste|ziel|fehlt):/.test(k)),
     last,
   };
 }
@@ -216,6 +227,7 @@ export interface BackupSummary {
   cards: number;
   exams: number;
   days: number;
+  kann: number;
   hasPlan: boolean;
 }
 
@@ -229,6 +241,7 @@ export function summarizeBackup(b: Pick<Backup, 'progress' | 'plan'>): BackupSum
     cards: Object.keys(p.cards).length,
     exams: p.exams.length + p.archive.length,
     days: Object.keys(p.activity).length,
+    kann: Object.keys(p.kann).length,
     hasPlan: !!b.plan,
   };
 }

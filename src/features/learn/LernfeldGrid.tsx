@@ -17,7 +17,7 @@ export function LernfeldGrid() {
           Nach Lernfeld lernen
         </h2>
         <p className="text-sm text-fg-muted">
-          Dieselben Inhalte, sortiert wie im Unterricht. Lernfeld 1 bis 6 sind AP1-Stoff.
+          Dieselben Inhalte, sortiert wie im Unterricht. Jedes Lernfeld hat eine Kann-Liste zum Abhaken. Lernfeld 1 bis 6 sind AP1-Stoff.
         </p>
       </div>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">

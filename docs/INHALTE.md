@@ -77,6 +77,30 @@ zeigt dafür Kacheln.
 - Jedes Lernfeld zeigt eine Illustration (`illustration` in `LERNFELDER`, z. B. `cps` für LF 7). Es gibt
   keine eigenen Lernfeld-Szenen, sondern passende Themen-Szenen (siehe „Illustrationen“).
 
+## Kann-Listen
+
+Jedes Lernfeld hat unter `/lernen/lernfeld/<id>/kann-liste` eine Kann-Liste zum Abhaken. Die Lernfeld-Seite
+verlinkt sie oben. Die Haken liegen nur im Browser (`ap1:progress` → `kann`) und stecken in der Sicherung.
+
+Die Seite setzt sich aus drei Quellen zusammen, Logik in `src/lib/kann.ts`:
+
+1. **Kann-Listen der Schule** aus `src/content/kannlisten.ts` (`KANN_LISTEN`). Eine Liste gehört zu einem
+   Lernfeld, optional zu einem Lehrjahr (`lehrjahr: 1 | 2 | 3`). Gibt es für ein Lernfeld mehrere Lehrjahre,
+   kann man auf der Seite nach Lehrjahr filtern. Jede Liste und jeder Punkt hat eine feste `id`, daran hängt
+   der Haken (`liste:<listen-id>:<punkt-id>`). Ändert sich nur der Text, bleibt die id. Über `subtopics`
+   bekommt ein Punkt Links zum Nachlernen.
+2. **Lernziele der Unterthemen** (`goals`), die zum Lernfeld gehören. Sie sind auch auf den Themenseiten
+   abhakbar, mit demselben Haken (`ziel:<unterthema-id>:<hash>`). Ändert sich der Text eines Ziels, ist der
+   Haken weg. Deshalb müssen Lernziele je Unterthema eindeutig sein (Inhaltstest).
+3. **`fehlt`** aus `lernfelder.ts`: Themen aus dem Unterricht ohne Lektion, ebenfalls abhakbar.
+
+Regeln für `kannlisten.ts`:
+
+- Namensfrei: keine Lehrkräfte, Klassen oder Teams-Dateinamen. Quelle kurz in `quelle`, Datum in `stand`.
+- Wortlaut der Schule übernehmen („Ich kann …“), nur Tippfehler korrigieren.
+- SOWI-Listen hängen an Lernfeld 1 (wie in `quellen/teams/INDEX.md`). LF 10–12 kommen nicht ins Portal.
+- Der Test in `src/lib/kann.test.ts` prüft eindeutige ids, gültige Lernfelder und gültige Links.
+
 ## Schreibregeln (Zielgruppe: Azubis)
 
 - **Du-Form**, kurze Sätze, Fachbegriffe beim ersten Auftreten erklären.

@@ -209,6 +209,7 @@ function DataSection() {
         exams: p.exams,
         archive: p.archive,
         trainers: p.trainers,
+        kann: p.kann,
         last: p.last,
       },
       { theme: st.theme, learnMode: st.learnMode, motion: st.motion, showPlaceholderHints: st.showPlaceholderHints, examDate: st.examDate },
@@ -306,6 +307,7 @@ function DataSection() {
               <SummaryItem n={summary.quizzes} one="Quiz bestanden" many="Quizze bestanden" />
               <SummaryItem n={summary.exams} one="Prüfungsergebnis" many="Prüfungsergebnisse" />
               <SummaryItem n={summary.days} one="Lerntag" many="Lerntage" />
+              <SummaryItem n={summary.kann} one="Haken in Kann-Listen" many="Haken in Kann-Listen" />
               <li className="text-fg-muted">{summary.hasPlan ? 'mit Lernplan' : 'ohne Lernplan'}</li>
             </ul>
           </>

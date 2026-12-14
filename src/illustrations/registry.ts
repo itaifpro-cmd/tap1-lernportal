@@ -15,6 +15,7 @@ import {
   Baustelle,
   Fehlerheft,
   Geschafft,
+  KannListe,
   Karten,
   Lektion,
   Lernen,
@@ -78,6 +79,7 @@ export const ILLUSTRATIONS = {
   probeklausur: { scene: Probeklausur, label: 'Probeklausur', group: 'bereiche' },
   archiv: { scene: Archiv, label: 'Prüfungsarchiv', group: 'bereiche' },
   lernplan: { scene: Lernplan, label: 'Lernplan', group: 'bereiche' },
+  'kann-liste': { scene: KannListe, label: 'Kann-Liste', group: 'bereiche' },
 
   geschafft: { scene: Geschafft, label: 'Geschafft', group: 'zustaende' },
   pause: { scene: Pause, label: 'Nichts zu tun', group: 'zustaende' },

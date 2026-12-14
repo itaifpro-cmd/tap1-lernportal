@@ -135,6 +135,10 @@ export function lernfeldHref(lf: Lernfeld) {
   return `/lernen/lernfeld/${lf.id}`;
 }
 
+export function kannListeHref(lf: Lernfeld) {
+  return `${lernfeldHref(lf)}/kann-liste`;
+}
+
 /** Lernfelder eines Unterthemas, wichtigstes zuerst */
 export function lernfelderOf(subtopicId: string): Lernfeld[] {
   return (LERNFELD_ZUORDNUNG[subtopicId] ?? []).map((n) => byNummer.get(n)!).filter(Boolean);

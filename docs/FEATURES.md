@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Allgemein | Animierte Vektor-Illustrationen für Teile, Themen, Lernfelder und Bereiche (stehen bei Fokus und „Bewegung reduzieren“ still); Hell, Dunkel, Auto; Bewegung reduzieren; PWA (installierbar, offline); Seitenleiste am Desktop, Leiste unten am Handy | `src/layout/`, `vite.config.ts` |
 | Start | Gruß und Countdown, Willkommens-Hinweis, „Als Nächstes“ (laut Plan, mit Überfällig-Hinweis), heute laut Plan, Wiederholen, Prüfungstraining, Fortschritt je Teil, Lernaktivität | `src/features/dashboard/` |
-| Lernen | 3 Teile → Themen → Unterthemen; Lektionen als Folien (Texte, Abfragen, Schritte, Eselsbrücken, Diagramme, Videos), Lernkarten, Quiz mit 7 Fragetypen | `src/features/learn`, `lesson`, `flashcards`, `quiz` |
+| Lernen | 3 Teile → Themen → Unterthemen; Lektionen als Folien (Texte, Abfragen, Schritte, Eselsbrücken, Diagramme, Videos), Lernkarten, Quiz mit 7 Fragetypen; Lernfeld-Seiten mit Kann-Liste zum Abhaken (Listen der Schule je Lehrjahr, Lernziele, Themen aus dem Unterricht) | `src/features/learn`, `lesson`, `flashcards`, `quiz` |
 | Üben | Fällige Karten, Fehlerheft, gemischtes Quiz, 3 Rechentrainer mit Rechenweg, 7 interaktive Modelle | `src/features/practice/` |
 | Prüfung | Probeklausur mit Timer, Entwurf wird gespeichert, Selbstbewertung nach Musterlösung, IHK-Notenschlüssel; Prüfungsarchiv als verknüpfter lokaler Ordner | `src/features/exam/` |
 | Lernplan | Assistent in 5 Schritten, Kalender-Import (.ics) für Schule/Urlaub/Freistellung, automatischer Plan mit Puffer, Endspurt und Probeklausuren; Monatskalender, Tageskarte, Soll/Ist, „ab heute neu verteilen“, Export als .ics | `src/features/plan/`, `src/lib/planner.ts` |

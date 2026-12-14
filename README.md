@@ -12,7 +12,7 @@ hat einen hellen und einen dunklen Modus und speichert alles **nur lokal auf dem
 
 | Bereich | Kurz |
 | --- | --- |
-| **Lernen** | 3 Teile → Themen → Unterthemen. Jedes Unterthema hat eine Lektion (Folien zum Durchklicken), Lernkarten und ein Quiz. Ein Thema ist geschafft, wenn alle Einheiten erledigt und die Quizze bestanden sind. |
+| **Lernen** | 3 Teile → Themen → Unterthemen. Jedes Unterthema hat eine Lektion (Folien zum Durchklicken), Lernkarten und ein Quiz. Ein Thema ist geschafft, wenn alle Einheiten erledigt und die Quizze bestanden sind. Dieselben Inhalte gibt es nach Lernfeld sortiert, jedes Lernfeld mit einer **Kann-Liste** zum Abhaken. |
 | **Üben** | Fällige Lernkarten (Leitner-System), Fehlerheft, gemischtes Quiz, Rechentrainer (Zahlensysteme, Subnetting, Speicher und Übertragung) und interaktive Modelle. |
 | **Prüfung** | Probeklausur unter Prüfungsbedingungen (90 Min., 4 × 25 Punkte, IHK-Notenschlüssel). **Prüfungsarchiv:** Alte Prüfungen bleiben im eigenen Ordner. Sie werden verknüpft statt hochgeladen, es entstehen keine Kopien. |
 | **Lernplan** | Assistent: Prüfungstermin, Wochentage (Betrieb, Schule, frei), Urlaub und Blockunterricht, auch per Kalender-Import (.ics). Der Plan verteilt den Stoff automatisch, mit Puffertagen, Endspurt und zwei Probeklausuren. Dazu kommen Kalender, Soll/Ist-Anzeige („voraus / hinterher“) und Export in den eigenen Kalender. |

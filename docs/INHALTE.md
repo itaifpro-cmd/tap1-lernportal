@@ -29,6 +29,52 @@ Teil (3×)  →  Thema  →  Unterthema  →  Einheiten
 | `entwurf`     | Echte Inhalte, noch nicht fachlich geprüft       | graues Abzeichen |
 | `final`       | Geprüft und freigegeben                          | kein Abzeichen   |
 
+## Stand der Inhalte (2026-12-14)
+
+Aus den Unterrichtsunterlagen (Teams-Export, siehe `quellen/teams/INDEX.md` und `docs/QUELLEN.md`)
+in eigenen Worten erstellt. Ein Mensch prüft und setzt danach `final`.
+
+| Unterthema | Datei | Status | Grundlage |
+| ---------- | ----- | ------ | --------- |
+| Vorgehensmodelle | `teil-1/vorgehensmodelle.ts` | `entwurf` | Vorträge LF5/LF8 |
+| Netzplan & Gantt | `teil-1/netzplan-gantt.ts` | `entwurf` | Vortrag LF8; Gantt nur aus Kann-Liste |
+| Handelskalkulation | `teil-1/bezugskalkulation.ts` | `platzhalter` | nur Kann-Liste + Lernzettel-Stichpunkte |
+| Kaufvertrag & -störungen | `teil-1/vertragsarten.ts` | `platzhalter` | nur Kann-Listen + Lernzettel-Stichpunkte |
+| Virtualisierung, Container & Cloud | `teil-2/virtualisierung-cloud.ts` | `entwurf` | Unterlagen Docker, VM vs. Container, Lernzettel LF2 |
+| Algorithmen & Schreibtischtest | `teil-2/algorithmen.ts` | `entwurf` | Vortrag LF5, Lernzettel LF5, Methodenanleitung |
+| OOP & UML-Klassendiagramm (neu) | `teil-2/oop-uml.ts` | `entwurf` | Vortrag + Lösungen LF8 |
+| Datenbanken | `teil-2/datenbanken.ts` | `platzhalter` | nur Kann-Liste + Lernzettel-Stichpunkte |
+| Firewall, DMZ & IDS/IPS (neu) | `teil-3/firewall.ts` | `entwurf` | Unterlage Firewall LF4 |
+| Testverfahren | `teil-3/testverfahren.ts` | `platzhalter` | nur Kann-Listen LF5/LF8 |
+| CPS, IoT & Industrie 4.0 (LF7) | `teil-2/cps-grundlagen.ts` | `entwurf` | Fachbuch LF 6–9 Kap. 2.1, Vortrag LF7 |
+| Aufbau eines CPS (LF7) | `teil-2/cps-aufbau.ts` | `entwurf` | Fachbuch Kap. 2.1.4, 2.3.2 |
+| Funktechniken & Protokolle (LF7) | `teil-2/iot-funk.ts` | `entwurf` | Fachbuch Kap. 2.2.1 |
+| MQTT, OPC UA & Node-RED (LF7) | `teil-2/mqtt-opcua.ts` | `entwurf` | Fachbuch Kap. 2.2.2, 2.2.3, 2.5.3 |
+| CPS analysieren (LF7) | `teil-2/cps-analyse.ts` | `entwurf` | Fachbuch Kap. 2.3 |
+| CPS-Projekt & Inbetriebnahme (LF7) | `teil-2/cps-projekt.ts` | `entwurf` | Fachbuch Kap. 2.4.1, 2.5 |
+| DevOps, CI/CD & Git (LF7) | `teil-2/devops-git.ts` | `entwurf` | Fachbuch Kap. 2.4.2 |
+| CPS optimieren, FMEA (LF7) | `teil-2/cps-optimieren.ts` | `entwurf` | Fachbuch Kap. 2.6 |
+
+`platzhalter` heißt hier: Lernziele (`goals`) stammen aus der Kann-Liste, der Stoff aber aus
+allgemeinem Fachwissen. Mit einer echten Unterlage zum Thema wird daraus ein `entwurf`.
+
+**Buchverweise:** Über `media: [buchLink(seite, 'Buch: …')]` (`src/content/buch.ts`) bekommt ein
+Unterthema Links auf Seiten des Fachbuchs LF 6–9 in der BiBox. Sie erscheinen unter „Vertiefen“ auf
+der Themen- und der Lernfeld-Seite. Welche Seiten wozu gehören, steht in `docs/QUELLEN.md`.
+
+## Lernfelder
+
+Neben den drei Prüfungsteilen hat jedes Unterthema ein oder mehrere Lernfeld-Tags (LF1–LF9).
+Die Zuordnung steht zentral in `src/content/lernfelder.ts` (`LERNFELD_ZUORDNUNG`), das wichtigste
+Lernfeld zuerst. Unter `/lernen/lernfeld/lf7` usw. sieht man alles zu einem Lernfeld; die Lernen-Seite
+zeigt dafür Kacheln.
+
+- Ein neues Unterthema braucht einen Eintrag in der Zuordnung. Der Inhaltstest schlägt sonst fehl.
+- `fehlt` listet Themen aus dem Unterricht, die es im Portal noch nicht gibt. Sie erscheinen auf der
+  Lernfeld-Seite als „fehlt hier noch“.
+- Die Zuordnung stammt teils aus den Kann-Listen und Unterlagen (`quellen/teams/INDEX.md`), teils aus
+  dem Rahmenlehrplan. Sie ist ungeprüft.
+
 ## Schreibregeln (Zielgruppe: Azubis)
 
 - **Du-Form**, kurze Sätze, Fachbegriffe beim ersten Auftreten erklären.

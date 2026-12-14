@@ -6,6 +6,7 @@ import { Card, PageHeader, ProgressBar, StatusBadge } from '@/components/ui';
 import { useProgress } from '@/stores/progress';
 import { partProgress } from '@/lib/progress';
 import { PartIcon } from './shared';
+import { LernfeldGrid } from './LernfeldGrid';
 
 const CYCLE = [
   { icon: Presentation, title: 'Verstehen', text: 'Kurze Folien, eine Idee pro Schritt' },
@@ -69,6 +70,8 @@ export function LearnPage() {
           );
         })}
       </div>
+
+      <LernfeldGrid />
 
       <section aria-labelledby="zyklus" className="mt-10">
         <div className="mb-3 flex items-center justify-between">

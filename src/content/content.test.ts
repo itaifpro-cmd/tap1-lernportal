@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ALL_SUBTOPICS, MOCK_EXAMS, PARTS } from './index';
 import type { Block, Question } from './types';
 import { hasAnyContent } from './units';
+import { LERNFELDER, LERNFELD_ZUORDNUNG } from './lernfelder';
 
 const DIAGRAMS = ['pestle', 'osi', 'bit-schalter', 'subnetz', 'cia', 'pdca', 'backup-arten'];
 
@@ -115,5 +116,23 @@ describe('Inhalte', () => {
     console.table(rows);
     console.log(`${placeholder} von ${rows.length} Unterthemen sind Platzhalter und werden ersetzt.`);
     expect(rows.length).toBeGreaterThan(0);
+  });
+});
+
+describe('Lernfelder', () => {
+  it('ordnet jedem Unterthema mindestens ein Lernfeld zu', () => {
+    for (const e of ALL_SUBTOPICS) {
+      expect(LERNFELD_ZUORDNUNG[e.subtopic.id]?.length ?? 0, `Unterthema ${e.subtopic.id} ohne Lernfeld`).toBeGreaterThan(0);
+    }
+  });
+
+  it('kennt nur bestehende Unterthemen und Lernfelder', () => {
+    const ids = new Set(ALL_SUBTOPICS.map((e) => e.subtopic.id));
+    const nummern = new Set(LERNFELDER.map((lf) => lf.nummer));
+    for (const [id, lfs] of Object.entries(LERNFELD_ZUORDNUNG)) {
+      expect(ids.has(id), `Zuordnung für unbekanntes Unterthema ${id}`).toBe(true);
+      lfs.forEach((n) => expect(nummern.has(n), `${id}: unbekanntes Lernfeld ${n}`).toBe(true));
+      expect(new Set(lfs).size, `${id}: Lernfeld doppelt`).toBe(lfs.length);
+    }
   });
 });

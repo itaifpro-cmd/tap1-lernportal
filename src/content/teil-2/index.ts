@@ -5,6 +5,18 @@ import { speichereinheiten } from './speichereinheiten';
 import { berechnungen } from './berechnungen';
 import { osiModell } from './osi-modell';
 import { ipv4Subnetting } from './ipv4-subnetting';
+import { virtualisierungCloud } from './virtualisierung-cloud';
+import { algorithmen } from './algorithmen';
+import { oopUml } from './oop-uml';
+import { datenbanken } from './datenbanken';
+import { cpsGrundlagen } from './cps-grundlagen';
+import { cpsAufbau } from './cps-aufbau';
+import { iotFunk } from './iot-funk';
+import { mqttOpcua } from './mqtt-opcua';
+import { cpsAnalyse } from './cps-analyse';
+import { cpsProjekt } from './cps-projekt';
+import { devopsGit } from './devops-git';
+import { cpsOptimieren } from './cps-optimieren';
 
 // PLATZHALTER-GERÜST: Struktur und Inhalte werden durch die eigenen Materialien ersetzt.
 export const teil2: Part = {
@@ -73,12 +85,7 @@ export const teil2: Part = {
           'Aufgaben eines Betriebssystems, NTFS, FAT32, exFAT und Zugriffsrechte.',
           { relevance: 'mittel' },
         ),
-        geplant(
-          'virtualisierung-cloud',
-          'Virtualisierung & Cloud-Modelle',
-          'Hypervisor Typ 1 und 2, Container sowie IaaS, PaaS und SaaS.',
-          { relevance: 'hoch' },
-        ),
+        virtualisierungCloud,
         geplant('lizenzen', 'Softwarelizenzen', 'Proprietär, Open Source, OEM und Volumenlizenzen im Überblick.', {
           relevance: 'mittel',
         }),
@@ -90,16 +97,17 @@ export const teil2: Part = {
       summary: 'Algorithmen darstellen und Daten strukturiert speichern.',
       icon: 'code',
       subtopics: [
-        geplant(
-          'algorithmen',
-          'Algorithmen: Pseudocode & Struktogramm',
-          'Kontrollstrukturen lesen, ergänzen und selbst darstellen.',
-          { relevance: 'hoch', estimate: { lektion: 20, quiz: 12 } },
-        ),
-        geplant('datenbanken', 'Datenbanken & SQL-Grundlagen', 'Tabellen, Schlüssel und einfache SELECT-Abfragen.', {
-          relevance: 'mittel',
-        }),
+        algorithmen,
+        oopUml,
+        datenbanken,
       ],
+    },
+    {
+      id: 'cps',
+      title: 'Cyber-physische Systeme & IoT',
+      summary: 'Vernetzte Sensoren und Maschinen planen, programmieren, in Betrieb nehmen und optimieren (LF 7).',
+      icon: 'cpu',
+      subtopics: [cpsGrundlagen, cpsAufbau, iotFunk, mqttOpcua, cpsAnalyse, cpsProjekt, devopsGit, cpsOptimieren],
     },
   ],
 };

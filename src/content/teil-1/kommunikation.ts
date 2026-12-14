@@ -1,4 +1,5 @@
 import type { Subtopic } from '../types';
+import { buchLink } from '../buch';
 
 // PLATZHALTER – Testinhalt (recherchiert), wird durch eigene Materialien ersetzt.
 export const kommunikation: Subtopic = {
@@ -12,6 +13,7 @@ export const kommunikation: Subtopic = {
     'Du kannst eine Kundenaussage nach den vier Seiten einer Nachricht analysieren.',
     'Du kannst aktiv zuhören und Kritik als Ich-Botschaft formulieren.',
   ],
+  media: [buchLink(66, 'Buch: Kommunikation (ab S. 66)')],
   sources: [
     'Shannon & Weaver: The Mathematical Theory of Communication (1949)',
     'Schulz von Thun: Miteinander reden 1',

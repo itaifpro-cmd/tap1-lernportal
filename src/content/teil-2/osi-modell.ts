@@ -1,5 +1,6 @@
 // PLATZHALTER – Testinhalt (recherchiert), wird durch eigene Materialien ersetzt.
 import type { Subtopic } from '../types';
+import { buchLink } from '../buch';
 
 export const osiModell: Subtopic = {
   id: 'osi-modell',
@@ -12,6 +13,7 @@ export const osiModell: Subtopic = {
     'Du kannst Geräte, Protokolle und Dateneinheiten (PDUs) der passenden Schicht zuordnen.',
     'Du kannst das TCP/IP-Modell dem OSI-Modell gegenüberstellen.',
   ],
+  media: [buchLink(336, 'Buch: Internet-Protokolle (ab S. 336)')],
   sources: [
     'ISO/IEC 7498-1 (OSI-Referenzmodell)',
     'RFC 1122 (Schichten der Internet-Protokollfamilie)',

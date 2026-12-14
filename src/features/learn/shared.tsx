@@ -5,6 +5,7 @@ import { cn } from '@/lib/cn';
 import type { Relevance } from '@/content/types';
 import { Badge } from '@/components/ui';
 import { Flame } from 'lucide-react';
+import { lernfeldHref, type Lernfeld } from '@/content/lernfelder';
 
 export function Breadcrumbs({ items }: { items: { label: string; to?: string }[] }) {
   return (
@@ -60,5 +61,23 @@ export function Stat({ label, value, className }: { label: string; value: ReactN
       <div className="text-xs text-fg-subtle">{label}</div>
       <div className="font-semibold tabular-nums">{value}</div>
     </div>
+  );
+}
+
+export function LernfeldBadges({ lernfelder, className }: { lernfelder: Lernfeld[]; className?: string }) {
+  if (lernfelder.length === 0) return null;
+  return (
+    <span className={cn('inline-flex flex-wrap gap-1', className)}>
+      {lernfelder.map((lf) => (
+        <Link
+          key={lf.id}
+          to={lernfeldHref(lf)}
+          title={`Lernfeld ${lf.nummer}: ${lf.titel}`}
+          className="inline-flex h-6 items-center rounded-full border border-border bg-surface-2 px-2 text-xs font-medium text-fg-muted hover:border-border-strong hover:text-fg"
+        >
+          LF {lf.nummer}
+        </Link>
+      ))}
+    </span>
   );
 }

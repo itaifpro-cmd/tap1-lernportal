@@ -16,6 +16,7 @@ const DashboardPage = page(() => import('@/features/dashboard/DashboardPage'), '
 const LearnPage = page(() => import('@/features/learn/LearnPage'), 'LearnPage');
 const PartPage = page(() => import('@/features/learn/PartPage'), 'PartPage');
 const TopicPage = page(() => import('@/features/learn/TopicPage'), 'TopicPage');
+const LernfeldPage = page(() => import('@/features/learn/LernfeldPage'), 'LernfeldPage');
 const LessonPlayer = page(() => import('@/features/lesson/LessonPlayer'), 'LessonPlayer');
 const DeckPlayer = page(() => import('@/features/flashcards/DeckPlayer'), 'DeckPlayer');
 const ReviewPage = page(() => import('@/features/flashcards/ReviewPage'), 'ReviewPage');
@@ -42,6 +43,7 @@ const routes: RouteObject[] = [
     children: [
       { index: true, element: <DashboardPage /> },
       { path: 'lernen', element: <LearnPage /> },
+      { path: 'lernen/lernfeld/:lfId', element: <LernfeldPage /> },
       { path: 'lernen/:partId', element: <PartPage /> },
       { path: 'lernen/:partId/:topicId', element: <TopicPage /> },
       { path: 'ueben', element: <PracticePage /> },

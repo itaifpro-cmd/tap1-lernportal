@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
@@ -55,11 +57,52 @@ function artifactHtml(): Plugin {
   };
 }
 
+/**
+ * Eigene Prüfungen als Seitenbilder (`quellen/pruefungen/seiten`, per .gitignore ausgeschlossen, siehe
+ * scripts/pruefungen-seiten.py). Im Dev-Modus unter /pruefungen-lokal/ ausgeliefert. In einen Build kommen sie
+ * NUR mit `npm run build:artifact:privat` (privates Claude-Artefakt) – nie in den normalen Build für Firebase.
+ */
+function pruefungenLokal(emit: boolean): Plugin {
+  const dir = fileURLToPath(new URL('./quellen/pruefungen/seiten', import.meta.url));
+  const walk = (d: string): string[] =>
+    fs.existsSync(d)
+      ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
+          const full = path.join(d, e.name);
+          if (e.isDirectory()) return walk(full);
+          return /\.(webp|json)$/.test(e.name) ? [full] : [];
+        })
+      : [];
+  return {
+    name: 'ap1-pruefungen-lokal',
+    configureServer(server) {
+      server.middlewares.use('/pruefungen-lokal', (req, res) => {
+        const rel = decodeURIComponent((req.url ?? '/').split('?')[0]).replace(/^\/+/, '');
+        const file = path.resolve(dir, rel);
+        if (!file.startsWith(dir + path.sep) || !/\.(webp|json)$/.test(file) || !fs.existsSync(file)) {
+          res.statusCode = 404;
+          res.end();
+          return;
+        }
+        res.setHeader('Content-Type', file.endsWith('.json') ? 'application/json; charset=utf-8' : 'image/webp');
+        res.setHeader('Cache-Control', 'no-cache');
+        fs.createReadStream(file).pipe(res);
+      });
+    },
+    generateBundle() {
+      if (!emit) return;
+      for (const f of walk(dir)) {
+        const rel = path.relative(dir, f).split(path.sep).join('/');
+        this.emitFile({ type: 'asset', fileName: `pruefungen-lokal/${rel}`, source: fs.readFileSync(f) });
+      }
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
-  const artifact = mode === 'artifact';
+  const artifact = mode === 'artifact' || mode === 'artifact-privat';
   return {
     base: artifact ? './' : '/',
-    plugins: [react(), tailwindcss(), artifact ? artifactHtml() : pwa()],
+    plugins: [react(), tailwindcss(), artifact ? artifactHtml() : pwa(), pruefungenLokal(mode === 'artifact-privat')],
     build: artifact ? { outDir: 'dist-artifact', emptyOutDir: true } : {},
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

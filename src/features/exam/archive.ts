@@ -11,6 +11,7 @@
 import { create } from 'zustand';
 import { del, get, set } from 'idb-keyval';
 import { IS_ARTIFACT } from '@/lib/env';
+import { loadBundledExams } from './bundled';
 
 /* ---------- Dateinamen verstehen ---------- */
 
@@ -60,10 +61,10 @@ export function parseExamFileName(fileName: string): ParsedName {
   let kind: ExamKind = 'unbekannt';
   if (/l(ö|oe|o)sung|\blsg\b|musterl|solution|erwartungshorizont|korrektur/.test(n)) kind = 'loesung';
   else if (/beleg|anlage|material/.test(n)) kind = 'belegsatz';
-  else if (/aufgabe|pr(ü|ue)fung|klausur|exam|\bap\s?-?\s?[12]\b|teil\s?-?\s?[12]/.test(n)) kind = 'aufgaben';
+  else if (/aufgabe|pr(ü|ue)fung|klausur|exam|\bt?ap\s?-?\s?[12]\b|teil\s?-?\s?[12]/.test(n)) kind = 'aufgaben';
 
   let exam: ExamType = 'unbekannt';
-  if (/\bap\s?-?\s?1\b|teil\s?-?\s?1\b|zwischenpr(ü|ue)fung|\bzp\b/.test(n)) exam = 'AP1';
+  if (/\bt?ap\s?-?\s?1\b|teil\s?-?\s?1\b|zwischenpr(ü|ue)fung|\bzp\b/.test(n)) exam = 'AP1';
   else if (/\bap\s?-?\s?2\b|teil\s?-?\s?2\b|\bga\s?-?\s?[12]\b|wiso|ganzheitlich/.test(n)) exam = 'AP2';
 
   const parts = [exam !== 'unbekannt' ? exam : null, season ?? null, year ? String(year) : null].filter(Boolean);
@@ -78,7 +79,8 @@ function prettify(base: string) {
 
 /* ---------- Dateien ---------- */
 
-export type FileSource = 'ordner' | 'sitzung' | 'browser';
+/** lokal = als Seitenbilder mitgeliefert (nur Dev-Modus und privates Artefakt, siehe bundled.ts) */
+export type FileSource = 'ordner' | 'sitzung' | 'browser' | 'lokal';
 
 export interface ArchiveFile {
   id: string;
@@ -91,6 +93,8 @@ export interface ArchiveFile {
   meta: ParsedName;
   source: FileSource;
   getFile: () => Promise<File>;
+  /** Nur bei source „lokal“: Seitenbilder und Gruppe für die Aufgaben-Struktur */
+  bundled?: { group: string; pages: string[] };
 }
 
 const ACCEPT = /\.(pdf|png|jpe?g|webp)$/i;
@@ -251,8 +255,8 @@ export const useArchive = create<ArchiveState>()((setState, getState) => {
       if (getState().initialized) return;
       setState({ initialized: true, status: 'loading' });
       try {
-        const stored = await loadStored();
-        setState({ files: sortFiles(stored) });
+        const [stored, bundled] = await Promise.all([loadStored(), loadBundledExams()]);
+        setState({ files: sortFiles([...bundled, ...stored]) });
         const saved = (await get(DIR_KEY)) as FsDirHandle | undefined;
         if (!saved) {
           setState({ status: 'ready' });
@@ -342,7 +346,7 @@ export const useArchive = create<ArchiveState>()((setState, getState) => {
 
     removeFile: async (id) => {
       const f = getState().files.find((x) => x.id === id);
-      if (!f || f.source === 'ordner') return;
+      if (!f || f.source === 'ordner' || f.source === 'lokal') return;
       if (f.source === 'browser') {
         const stored = ((await get(STORED_KEY)) as StoredFile[] | undefined) ?? [];
         await set(

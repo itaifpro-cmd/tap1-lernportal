@@ -8,6 +8,8 @@
     "dev": "vite",
     "build": "tsc --noEmit -p tsconfig.app.json && vite build",
     "build:artifact": "tsc --noEmit -p tsconfig.app.json && vite build --mode artifact",
+    "build:artifact:privat": "tsc --noEmit -p tsconfig.app.json && vite build --mode artifact-privat",
+    "pruefungen": "python -X utf8 scripts/pruefungen-seiten.py",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "test": "vitest run",

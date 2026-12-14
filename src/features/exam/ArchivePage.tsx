@@ -9,6 +9,7 @@ import {
   Image as ImageIcon,
   KeyRound,
   LinkOff,
+  PenLine,
   RefreshCw,
   Scale,
   Search,
@@ -263,7 +264,7 @@ export function ArchivePage() {
                 <Card className="divide-y divide-border">
                   {list.map((f) => {
                     const sol = findSolution(files, f);
-                    const Icon = f.type.startsWith('image/') ? ImageIcon : f.meta.kind === 'loesung' ? FileCheck : FileText;
+                    const Icon = f.type.startsWith('image/') && !f.bundled ? ImageIcon : f.meta.kind === 'loesung' ? FileCheck : FileText;
                     return (
                       <div key={f.id} className="flex flex-col gap-3 p-3.5 sm:flex-row sm:items-center">
                         <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -283,14 +284,15 @@ export function ArchivePage() {
                               {sol && <Badge tone="primary">Lösung vorhanden</Badge>}
                             </div>
                             <div className="mt-0.5 truncate text-xs text-fg-muted">
-                              {f.path} · {formatBytes(f.size)}
+                              {f.bundled ? `${f.bundled.pages.length} Seiten` : `${f.path} · ${formatBytes(f.size)}`}
+                              {f.source === 'lokal' && ' · lokal mitgeliefert'}
                               {f.source === 'browser' && ' · im Browser gemerkt'}
                               {f.source === 'sitzung' && ' · nur diese Sitzung'}
                             </div>
                           </div>
                         </div>
                         <div className="flex shrink-0 gap-2 sm:justify-end">
-                          {f.source !== 'ordner' && (
+                          {f.source !== 'ordner' && f.source !== 'lokal' && (
                             <Button
                               size="sm"
                               variant="ghost"
@@ -304,14 +306,19 @@ export function ArchivePage() {
                           <ButtonLink size="sm" variant="secondary" to={`/pruefung/archiv/ansehen?id=${encodeURIComponent(f.id)}`}>
                             Öffnen
                           </ButtonLink>
-                          {f.meta.kind !== 'loesung' && (
-                            <ButtonLink
-                              size="sm"
-                              to={`/pruefung/archiv/ansehen?id=${encodeURIComponent(f.id)}&modus=pruefung`}
-                            >
-                              Als Prüfung schreiben
-                            </ButtonLink>
-                          )}
+                          {f.meta.kind !== 'loesung' &&
+                            (f.bundled ? (
+                              <ButtonLink size="sm" icon={PenLine} to={`/pruefung/archiv/bearbeiten?id=${encodeURIComponent(f.id)}`}>
+                                Frage für Frage
+                              </ButtonLink>
+                            ) : (
+                              <ButtonLink
+                                size="sm"
+                                to={`/pruefung/archiv/ansehen?id=${encodeURIComponent(f.id)}&modus=pruefung`}
+                              >
+                                Als Prüfung schreiben
+                              </ButtonLink>
+                            ))}
                         </div>
                       </div>
                     );

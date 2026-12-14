@@ -41,6 +41,8 @@ npm run dev        # http://localhost:5173
 | `npm run inhalte` | Inhalte prüfen und Statusübersicht anzeigen |
 | `npm run deploy` | Build und Firebase Hosting |
 | `npm run build:artifact` | Vorschau-Build nach `dist-artifact/`, zum Testen als Claude-Artefakt (siehe unten) |
+| `npm run pruefungen` | Eigene Prüfungs-PDFs aus `quellen/pruefungen/pdf/` in Seitenbilder umwandeln (nur lokal) |
+| `npm run build:artifact:privat` | Wie `build:artifact`, aber mit den lokalen Prüfungen. Nur für ein privates Artefakt |
 
 ## Datenschutz: lokal zuerst
 
@@ -78,6 +80,19 @@ Zum schnellen Testen am Handy baut `npm run build:artifact` eine Fassung für de
 - Sicherung und Kalender-Export laufen über den Download-Dialog des Viewers (`src/lib/download.ts`).
 - Ordner verknüpfen und PDFs anzeigen gehen dort nicht. Bilder lassen sich einzeln öffnen.
 - Ob der Lernstand erhalten bleibt, hängt vom Viewer ab. Zum echten Lernen die gehostete App nehmen.
+
+## Eigene Prüfungen Frage für Frage
+
+Wer alte Prüfungen als PDF hat, legt sie in `quellen/pruefungen/pdf/`. Der Ordner steht in `.gitignore`
+und kommt nie ins Repo. `npm run pruefungen` macht daraus Seitenbilder unter `quellen/pruefungen/seiten/`.
+Optional beschreibt dort eine `<gruppe>.struktur.json` die Aufgaben und Teilaufgaben mit Seiten und Punkten.
+
+- Im Dev-Modus (`npm run dev`) liefert Vite die Seiten unter `/pruefungen-lokal/` aus. Sie erscheinen im
+  Prüfungsarchiv als „lokal mitgeliefert“.
+- **Frage für Frage** (`/pruefung/archiv/bearbeiten`): links die Seite der Aufgabe, rechts ein Antwortfeld
+  je Teilaufgabe. Nach dem Abgeben bewertest du dich selbst mit der Lösung daneben.
+- `npm run build` (Firebase) enthält die Prüfungen nie. Nur `build:artifact:privat` packt sie ein, und
+  so ein Artefakt darf nicht geteilt werden.
 
 ## Technik
 

@@ -29,6 +29,7 @@ const ExamHubPage = page(() => import('@/features/exam/ExamHubPage'), 'ExamHubPa
 const MockExamPlayer = page(() => import('@/features/exam/MockExamPlayer'), 'MockExamPlayer');
 const ArchivePage = page(() => import('@/features/exam/ArchivePage'), 'ArchivePage');
 const ArchiveViewer = page(() => import('@/features/exam/ArchiveViewer'), 'ArchiveViewer');
+const ArchiveWorkPage = page(() => import('@/features/exam/ArchiveWorkPage'), 'ArchiveWorkPage');
 const PlanPage = page(() => import('@/features/plan/PlanPage'), 'PlanPage');
 const PlanWizard = page(() => import('@/features/plan/PlanWizard'), 'PlanWizard');
 const SettingsPage = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage');
@@ -69,6 +70,7 @@ const routes: RouteObject[] = [
       { path: 'ueben/rechnen/:trainerId', element: <TrainerPage /> },
       { path: 'pruefung/probeklausur/:examId', element: <MockExamPlayer /> },
       { path: 'pruefung/archiv/ansehen', element: <ArchiveViewer /> },
+      { path: 'pruefung/archiv/bearbeiten', element: <ArchiveWorkPage /> },
       { path: 'plan/einrichten', element: <PlanWizard /> },
     ],
   },

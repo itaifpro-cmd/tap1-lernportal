@@ -43,7 +43,8 @@ function artifactHtml(): Plugin {
   const search =
     'Lern-App für die AP1-Zwischenprüfung der IT-Berufe (Fachinformatik): Lektionen als Folien, Lernkarten mit ' +
     'Leitner-System, Quiz, interaktive Modelle wie PESTLE, OSI und Subnetz-Rechner, Probeklausur und ein ' +
-    'automatischer Lernplan mit Kalender. Hell und dunkel, für Handy und Computer – ähnlich einer Karteikarten- und Lernplan-App.';
+    'automatischer Lernplan mit Kalender. Freundlich gestaltet mit animierten Illustrationen, hell und dunkel, ' +
+    'für Handy und Computer – ähnlich einer Karteikarten- und Lernplan-App.';
   return {
     name: 'ap1-artifact-html',
     transformIndexHtml: {

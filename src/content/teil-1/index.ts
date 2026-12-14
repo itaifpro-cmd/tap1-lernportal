@@ -5,6 +5,10 @@ import { kommunikation } from './kommunikation';
 import { fragetechniken } from './fragetechniken';
 import { lastenheftPflichtenheft } from './lastenheft-pflichtenheft';
 import { nutzwertanalyse } from './nutzwertanalyse';
+import { vorgehensmodelle } from './vorgehensmodelle';
+import { netzplanGantt } from './netzplan-gantt';
+import { bezugskalkulation } from './bezugskalkulation';
+import { vertragsarten } from './vertragsarten';
 
 // PLATZHALTER-GERÜST: Struktur und Inhalte werden durch die eigenen Materialien ersetzt.
 export const teil1: Part = {
@@ -53,18 +57,8 @@ export const teil1: Part = {
           'Was ein Projekt ausmacht und wie Zeit, Kosten und Qualität zusammenhängen.',
           { relevance: 'hoch' },
         ),
-        geplant(
-          'vorgehensmodelle',
-          'Vorgehensmodelle: Wasserfall & Scrum',
-          'Klassisch oder agil? Phasen, Rollen und Artefakte im Vergleich.',
-          { relevance: 'hoch' },
-        ),
-        geplant(
-          'netzplan-gantt',
-          'Netzplan & Gantt-Diagramm',
-          'Vorgänge planen, Puffer berechnen und den kritischen Pfad finden.',
-          { relevance: 'hoch', estimate: { lektion: 20, quiz: 12 } },
-        ),
+        vorgehensmodelle,
+        netzplanGantt,
       ],
     },
     {
@@ -73,24 +67,14 @@ export const teil1: Part = {
       summary: 'Angebote vergleichen, Preise kalkulieren und die passende Finanzierung wählen.',
       subtopics: [
         nutzwertanalyse,
-        geplant(
-          'bezugskalkulation',
-          'Bezugskalkulation',
-          'Vom Listeneinkaufspreis zum Bezugspreis: Rabatt, Skonto und Bezugskosten.',
-          { relevance: 'hoch', estimate: { lektion: 15, quiz: 12 } },
-        ),
+        bezugskalkulation,
         geplant(
           'kauf-miete-leasing',
           'Kauf, Miete & Leasing',
           'Vor- und Nachteile der Finanzierungsformen für IT-Ausstattung.',
           { relevance: 'mittel' },
         ),
-        geplant(
-          'vertragsarten',
-          'Kaufvertrag & Vertragsarten',
-          'Wie Verträge zustande kommen und worin sich Kauf-, Werk- und Dienstvertrag unterscheiden.',
-          { relevance: 'mittel' },
-        ),
+        vertragsarten,
       ],
     },
   ],

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
-import { ClipboardCheck, Columns2, ExternalLink, Pause, Play, RotateCcw, Timer } from 'lucide-react';
+import { ClipboardCheck, Columns2, ExternalLink, PenLine } from 'lucide-react';
 import { Button, ButtonLink, EmptyState } from '@/components/ui';
 import { FocusTopBar } from '@/components/FocusTopBar';
 import { Illustration } from '@/illustrations/Illustration';
@@ -10,6 +10,8 @@ import { useProgress } from '@/stores/progress';
 import { toast } from '@/stores/toast';
 import { cn } from '@/lib/cn';
 import { KIND_LABEL, findSolution, useArchive, type ArchiveFile } from './archive';
+import { TimerControl, useTimer } from './timer';
+import { PageImages, useObjectUrl } from './examPages';
 import { IS_ARTIFACT } from '@/lib/env';
 
 /** Zeigt eine Prüfung aus dem lokalen Archiv – optional mit Prüfungs-Uhr, Lösung daneben und Punktevergabe. */
@@ -63,28 +65,6 @@ function Shell({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-function useObjectUrl(file: ArchiveFile | undefined, enabled = true) {
-  const [url, setUrl] = useState<string>();
-  useEffect(() => {
-    if (!file || !enabled) return;
-    let revoked = false;
-    let u: string | undefined;
-    file
-      .getFile()
-      .then((f) => {
-        if (revoked) return;
-        u = URL.createObjectURL(f);
-        setUrl(u);
-      })
-      .catch(() => setUrl(undefined));
-    return () => {
-      revoked = true;
-      if (u) URL.revokeObjectURL(u);
-    };
-  }, [file, enabled]);
-  return url;
-}
-
 function Viewer({ file, solution, examMode }: { file: ArchiveFile; solution?: ArchiveFile; examMode: boolean }) {
   const [showSolution, setShowSolution] = useState(false);
   const [mobilePane, setMobilePane] = useState<'aufgaben' | 'loesung'>('aufgaben');
@@ -127,6 +107,11 @@ function Viewer({ file, solution, examMode }: { file: ArchiveFile; solution?: Ar
               >
                 <ExternalLink className="size-4" aria-hidden />
               </a>
+            )}
+            {file.bundled && file.meta.kind === 'aufgaben' && (
+              <ButtonLink size="sm" variant="secondary" icon={PenLine} to={`/pruefung/archiv/bearbeiten?id=${encodeURIComponent(file.id)}`}>
+                <span className="max-sm:hidden">Frage für Frage</span>
+              </ButtonLink>
             )}
             <Button size="sm" icon={ClipboardCheck} onClick={() => setScoring(true)}>
               <span className="max-sm:hidden">Bewerten</span>
@@ -175,6 +160,12 @@ function Viewer({ file, solution, examMode }: { file: ArchiveFile; solution?: Ar
 const pdfInline = typeof navigator === 'undefined' || (navigator as Navigator & { pdfViewerEnabled?: boolean }).pdfViewerEnabled !== false;
 
 function Pane({ url, file, className }: { url?: string; file: ArchiveFile; className?: string }) {
+  if (file.bundled)
+    return (
+      <div className={cn('min-w-0 flex-1', className)}>
+        <PageImages pages={file.bundled.pages} label={`${file.meta.title} – ${KIND_LABEL[file.meta.kind]}`} />
+      </div>
+    );
   return (
     <div className={cn('min-w-0 flex-1 bg-surface-2', className)}>
       {!url ? (
@@ -208,58 +199,6 @@ function Pane({ url, file, className }: { url?: string; file: ArchiveFile; class
             PDF öffnen
           </a>
         </div>
-      )}
-    </div>
-  );
-}
-
-/* ---------- Prüfungs-Uhr ---------- */
-
-function useTimer(total: number, autoStart: boolean) {
-  const [left, setLeft] = useState(total);
-  const [running, setRunning] = useState(autoStart);
-  useEffect(() => {
-    if (!running) return;
-    const t = window.setInterval(() => setLeft((l) => l - 1), 1000);
-    return () => window.clearInterval(t);
-  }, [running]);
-  useEffect(() => {
-    if (left === 0) toast({ title: 'Die 90 Minuten sind um', text: 'Zeit zum Bewerten!', tone: 'warning' });
-  }, [left]);
-  return { left, running, total, toggle: () => setRunning((r) => !r), reset: () => (setLeft(total), setRunning(false)) };
-}
-
-function TimerControl({ timer }: { timer: ReturnType<typeof useTimer> }) {
-  const started = timer.running || timer.left !== timer.total;
-  const s = Math.abs(timer.left);
-  const label = `${timer.left < 0 ? '+' : ''}${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-  return (
-    <div
-      className={cn(
-        'flex h-8 items-center gap-0.5 rounded-lg pr-0.5 pl-2',
-        timer.left < 0 ? 'bg-danger-soft text-danger-ink' : timer.left < 600 && started ? 'bg-warning-soft text-warning-ink' : 'bg-surface-2',
-      )}
-    >
-      <Timer className="size-4 shrink-0" aria-hidden />
-      {started && <span className="ml-1 font-mono text-sm font-semibold tabular-nums" role="timer">{label}</span>}
-      <button
-        type="button"
-        onClick={timer.toggle}
-        className="ml-1 inline-flex h-7 items-center gap-1 rounded-md px-1.5 text-xs font-medium hover:bg-surface-3"
-        aria-label={timer.running ? 'Uhr anhalten' : 'Prüfungsuhr starten'}
-      >
-        {timer.running ? <Pause className="size-3.5" aria-hidden /> : <Play className="size-3.5" aria-hidden />}
-        {!started && <span>90 Min.</span>}
-      </button>
-      {started && !timer.running && (
-        <button
-          type="button"
-          onClick={timer.reset}
-          className="inline-flex size-7 items-center justify-center rounded-md hover:bg-surface-3"
-          aria-label="Uhr zurücksetzen"
-        >
-          <RotateCcw className="size-3.5" aria-hidden />
-        </button>
       )}
     </div>
   );

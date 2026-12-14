@@ -5,6 +5,8 @@ import { dsgvo } from './dsgvo';
 import { tom } from './tom';
 import { backup } from './backup';
 import { qmPdca } from './qm-pdca';
+import { firewall } from './firewall';
+import { testverfahren } from './testverfahren';
 
 // PLATZHALTER-GERÜST: Struktur und Inhalte werden durch die eigenen Materialien ersetzt.
 export const teil3: Part = {
@@ -22,6 +24,7 @@ export const teil3: Part = {
       summary: 'Schutzziele, typische Angriffe und passende Gegenmaßnahmen.',
       subtopics: [
         schutzziele,
+        firewall,
         geplant(
           'bedrohungen',
           'Bedrohungen & Schutzmaßnahmen',
@@ -69,9 +72,7 @@ export const teil3: Part = {
       summary: 'Qualität sichern, testen und den Arbeitsplatz professionell übergeben.',
       subtopics: [
         qmPdca,
-        geplant('testverfahren', 'Testverfahren', 'Black-Box, White-Box und Teststufen vom Modultest bis zur Abnahme.', {
-          relevance: 'hoch',
-        }),
+        testverfahren,
         geplant(
           'uebergabe',
           'Einweisung, Dokumentation & Abnahme',

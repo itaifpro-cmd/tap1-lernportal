@@ -41,6 +41,8 @@ npm run dev        # http://localhost:5173
 | `npm run inhalte` | Inhalte prüfen und Statusübersicht anzeigen |
 | `npm run deploy` | Build und Firebase Hosting |
 | `npm run build:artifact` | Vorschau-Build nach `dist-artifact/`, zum Testen als Claude-Artefakt (siehe unten) |
+| `npm run pruefungen` | Eigene Prüfungs-PDFs aus `quellen/pruefungen/pdf/` in Seitenbilder umwandeln (nur lokal) |
+| `npm run build:artifact:privat` | Wie `build:artifact`, aber mit den lokalen Prüfungen. Nur für ein privates Artefakt |
 
 ## Datenschutz: lokal zuerst
 
@@ -79,6 +81,19 @@ Zum schnellen Testen am Handy baut `npm run build:artifact` eine Fassung für de
 - Ordner verknüpfen und PDFs anzeigen gehen dort nicht. Bilder lassen sich einzeln öffnen.
 - Ob der Lernstand erhalten bleibt, hängt vom Viewer ab. Zum echten Lernen die gehostete App nehmen.
 
+## Eigene Prüfungen Frage für Frage
+
+Wer alte Prüfungen als PDF hat, legt sie in `quellen/pruefungen/pdf/`. Der Ordner steht in `.gitignore`
+und kommt nie ins Repo. `npm run pruefungen` macht daraus Seitenbilder unter `quellen/pruefungen/seiten/`.
+Optional beschreibt dort eine `<gruppe>.struktur.json` die Aufgaben und Teilaufgaben mit Seiten und Punkten.
+
+- Im Dev-Modus (`npm run dev`) liefert Vite die Seiten unter `/pruefungen-lokal/` aus. Sie erscheinen im
+  Prüfungsarchiv als „lokal mitgeliefert“.
+- **Frage für Frage** (`/pruefung/archiv/bearbeiten`): links die Seite der Aufgabe, rechts ein Antwortfeld
+  je Teilaufgabe. Nach dem Abgeben bewertest du dich selbst mit der Lösung daneben.
+- `npm run build` (Firebase) enthält die Prüfungen nie. Nur `build:artifact:privat` packt sie ein, und
+  so ein Artefakt darf nicht geteilt werden.
+
 ## Technik
 
 Vite, React 19, TypeScript, Tailwind CSS 4, React Router, Zustand (mit `persist`), Motion,
@@ -91,7 +106,7 @@ src/
   components/          UI-Bausteine (Button, Card, Dialog, Field, …)
   content/             Lerninhalte: teil-1|2|3, exams, types.ts  ← hier wird ersetzt
   diagrams/            Interaktive Diagramme (registry.tsx)
-  illustrations/       Animierte Vektor-Illustrationen für Teile, Themen und Bereiche (registry.ts)
+  illustrations/       Animierte Vektor-Illustrationen für Teile, Themen, Lernfelder und Bereiche (registry.ts)
   features/            Seiten: dashboard, learn, lesson, flashcards, quiz, practice, exam, plan, settings, info
   lib/                 Logik ohne UI: planner, srs, quiz, trainers, backup, dates, progress
   stores/              Zustand-Stores: progress, settings, plan, toast

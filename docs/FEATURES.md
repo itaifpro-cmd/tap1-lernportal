@@ -4,7 +4,7 @@
 
 | Bereich | Funktion | Wo |
 | --- | --- | --- |
-| Allgemein | Animierte Vektor-Illustrationen für Teile, Themen und Bereiche (stehen bei Fokus und „Bewegung reduzieren“ still); Hell, Dunkel, Auto; Bewegung reduzieren; PWA (installierbar, offline); Seitenleiste am Desktop, Leiste unten am Handy | `src/layout/`, `vite.config.ts` |
+| Allgemein | Animierte Vektor-Illustrationen für Teile, Themen, Lernfelder und Bereiche (stehen bei Fokus und „Bewegung reduzieren“ still); Hell, Dunkel, Auto; Bewegung reduzieren; PWA (installierbar, offline); Seitenleiste am Desktop, Leiste unten am Handy | `src/layout/`, `vite.config.ts` |
 | Start | Gruß und Countdown, Willkommens-Hinweis, „Als Nächstes“ (laut Plan, mit Überfällig-Hinweis), heute laut Plan, Wiederholen, Prüfungstraining, Fortschritt je Teil, Lernaktivität | `src/features/dashboard/` |
 | Lernen | 3 Teile → Themen → Unterthemen; Lektionen als Folien (Texte, Abfragen, Schritte, Eselsbrücken, Diagramme, Videos), Lernkarten, Quiz mit 7 Fragetypen | `src/features/learn`, `lesson`, `flashcards`, `quiz` |
 | Üben | Fällige Karten, Fehlerheft, gemischtes Quiz, 3 Rechentrainer mit Rechenweg, 7 interaktive Modelle | `src/features/practice/` |

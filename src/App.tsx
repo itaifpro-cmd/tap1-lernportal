@@ -16,6 +16,7 @@ const DashboardPage = page(() => import('@/features/dashboard/DashboardPage'), '
 const LearnPage = page(() => import('@/features/learn/LearnPage'), 'LearnPage');
 const PartPage = page(() => import('@/features/learn/PartPage'), 'PartPage');
 const TopicPage = page(() => import('@/features/learn/TopicPage'), 'TopicPage');
+const LernfeldPage = page(() => import('@/features/learn/LernfeldPage'), 'LernfeldPage');
 const LessonPlayer = page(() => import('@/features/lesson/LessonPlayer'), 'LessonPlayer');
 const DeckPlayer = page(() => import('@/features/flashcards/DeckPlayer'), 'DeckPlayer');
 const ReviewPage = page(() => import('@/features/flashcards/ReviewPage'), 'ReviewPage');
@@ -28,6 +29,7 @@ const ExamHubPage = page(() => import('@/features/exam/ExamHubPage'), 'ExamHubPa
 const MockExamPlayer = page(() => import('@/features/exam/MockExamPlayer'), 'MockExamPlayer');
 const ArchivePage = page(() => import('@/features/exam/ArchivePage'), 'ArchivePage');
 const ArchiveViewer = page(() => import('@/features/exam/ArchiveViewer'), 'ArchiveViewer');
+const ArchiveWorkPage = page(() => import('@/features/exam/ArchiveWorkPage'), 'ArchiveWorkPage');
 const PlanPage = page(() => import('@/features/plan/PlanPage'), 'PlanPage');
 const PlanWizard = page(() => import('@/features/plan/PlanWizard'), 'PlanWizard');
 const SettingsPage = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage');
@@ -43,6 +45,7 @@ const routes: RouteObject[] = [
     children: [
       { index: true, element: <DashboardPage /> },
       { path: 'lernen', element: <LearnPage /> },
+      { path: 'lernen/lernfeld/:lfId', element: <LernfeldPage /> },
       { path: 'lernen/:partId', element: <PartPage /> },
       { path: 'lernen/:partId/:topicId', element: <TopicPage /> },
       { path: 'ueben', element: <PracticePage /> },
@@ -69,6 +72,7 @@ const routes: RouteObject[] = [
       { path: 'ueben/rechnen/:trainerId', element: <TrainerPage /> },
       { path: 'pruefung/probeklausur/:examId', element: <MockExamPlayer /> },
       { path: 'pruefung/archiv/ansehen', element: <ArchiveViewer /> },
+      { path: 'pruefung/archiv/bearbeiten', element: <ArchiveWorkPage /> },
       { path: 'plan/einrichten', element: <PlanWizard /> },
     ],
   },

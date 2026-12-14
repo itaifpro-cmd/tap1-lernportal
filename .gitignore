@@ -11,3 +11,9 @@ coverage
 test-results
 playwright-report
 .vite
+
+# Rohdaten aus Teams (Namen, Unterlagen der Lehrkräfte) – nur lokal
+quellen/teams/roh/
+
+# Echte IHK-Prüfungen (urheberrechtlich geschützt) – nur lokal, nie ins Repo
+quellen/pruefungen/

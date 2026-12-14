@@ -20,6 +20,14 @@ describe('parseExamFileName', () => {
     expect(p).toMatchObject({ exam: 'AP1', season: 'Frühjahr', year: 2024, kind: 'loesung' });
   });
 
+  it('versteht „tap_1“ (Teil-1-Prüfung) und ordnet Lösung und Aufgaben zu', () => {
+    const a = parseExamFileName('bsfi_ihk_prüfung_tap_1_herbst_2024.pdf');
+    const l = parseExamFileName('loesung_bsfi_ihk_prüfung_tap_1_herbst_2024.pdf');
+    expect(a).toMatchObject({ exam: 'AP1', season: 'Herbst', year: 2024, kind: 'aufgaben', title: 'AP1 Herbst 2024' });
+    expect(l.kind).toBe('loesung');
+    expect(a.groupKey).toBe(l.groupKey);
+  });
+
   it('unterscheidet AP2 / GA-Prüfungen', () => {
     expect(parseExamFileName('GA1_Sommer_2023.pdf').exam).toBe('AP2');
     expect(parseExamFileName('Abschlussprüfung Teil 2 Winter 2022.pdf').exam).toBe('AP2');

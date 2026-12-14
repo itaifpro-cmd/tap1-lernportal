@@ -137,3 +137,6 @@ export function streak(p: ProgressData, today: ISODate = todayISO()): number {
   }
   return n;
 }
+
+/** Fortschritt über eine beliebige Liste von Unterthemen (z. B. ein Lernfeld) */
+export const subtopicsProgress = (p: ProgressData, subtopics: Subtopic[]) => aggregate(subtopics, p);

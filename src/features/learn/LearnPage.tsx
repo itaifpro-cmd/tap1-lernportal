@@ -6,6 +6,7 @@ import { Illustration, IllustrationTile } from '@/illustrations/Illustration';
 import { partIllustration, type IllustrationName } from '@/illustrations/registry';
 import { useProgress } from '@/stores/progress';
 import { partProgress } from '@/lib/progress';
+import { LernfeldGrid } from './LernfeldGrid';
 
 const CYCLE: { art: IllustrationName; title: string; text: string }[] = [
   { art: 'lektion', title: 'Verstehen', text: 'Kurze Folien, eine Idee pro Schritt' },
@@ -70,6 +71,8 @@ export function LearnPage() {
           );
         })}
       </div>
+
+      <LernfeldGrid />
 
       <section aria-labelledby="zyklus" className="mt-10">
         <div className="mb-3 flex items-center justify-between">

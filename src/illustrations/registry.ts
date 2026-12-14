@@ -8,7 +8,7 @@ import type { ComponentType } from 'react';
 import type { Part, Topic } from '@/content/types';
 import { Teil1, Teil2, Teil3 } from './scenes/teile';
 import { Beschaffung, Kundenberatung, Projektmanagement, UnternehmenMarkt } from './scenes/themen-1';
-import { Hardware, Netzwerke, Programmierung, SoftwareBetrieb, ZahlenEinheiten } from './scenes/themen-2';
+import { Cps, Hardware, Netzwerke, Programmierung, SoftwareBetrieb, ZahlenEinheiten } from './scenes/themen-2';
 import { Datenschutz, Datensicherung, ItSicherheit, Qualitaet } from './scenes/themen-3';
 import {
   Archiv,
@@ -56,6 +56,7 @@ export const ILLUSTRATIONS = {
   netzwerke: { scene: Netzwerke, label: 'Netzwerke', group: 'themen', part: 2 },
   'software-betrieb': { scene: SoftwareBetrieb, label: 'Betriebssysteme, Software & Cloud', group: 'themen', part: 2 },
   programmierung: { scene: Programmierung, label: 'Programmierung & Daten', group: 'themen', part: 2 },
+  cps: { scene: Cps, label: 'Cyber-physische Systeme & IoT', group: 'themen', part: 2 },
   'it-sicherheit': { scene: ItSicherheit, label: 'IT-Sicherheit', group: 'themen', part: 3 },
   datenschutz: { scene: Datenschutz, label: 'Datenschutz', group: 'themen', part: 3 },
   datensicherung: { scene: Datensicherung, label: 'Datensicherung & Verfügbarkeit', group: 'themen', part: 3 },
@@ -110,4 +111,9 @@ export function partIllustration(part: Pick<Part, 'id' | 'illustration'>): Illus
 export function topicIllustration(topic: Pick<Topic, 'id' | 'illustration'>): IllustrationName {
   const n = topic.illustration ?? topic.id;
   return isIllustration(n) ? n : 'thema';
+}
+
+/** Illustration eines Lernfelds: `illustration` aus src/content/lernfelder.ts, sonst das Buch */
+export function lernfeldIllustration(lf: { illustration?: string }): IllustrationName {
+  return isIllustration(lf.illustration) ? lf.illustration : 'thema';
 }

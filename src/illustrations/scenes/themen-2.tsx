@@ -332,3 +332,77 @@ export function Programmierung() {
     </g>
   );
 }
+
+/** Cyber-physische Systeme & IoT: Roboterarm, Förderband mit Lichtschranke, Sensor funkt in die Cloud */
+export function Cps() {
+  const wave = (r: number) => `M${105 - r * 0.71} ${47 - r * 0.71}A${r} ${r} 0 0 1 ${105 + r * 0.71} ${47 - r * 0.71}`;
+  const box = (
+    <>
+      <rect x={50} y={78} width={13} height={10} rx={1.6} fill={C.accent} />
+      <rect x={55.5} y={78} width={2} height={10} fill={C.accentDeep} />
+    </>
+  );
+  return (
+    <g>
+      <Shadow rx={52} />
+      <g className="i-float" style={m({ t: 5.5 })}>
+        <circle cx={74} cy={22} r={7.5} fill={C.main} />
+        <circle cx={85} cy={15} r={10.5} fill={C.main} />
+        <circle cx={95} cy={22.5} r={6.5} fill={C.main} />
+        <rect x={74} y={21} width={21} height={8} fill={C.main} />
+        <path
+          d="M76.5 25.5 81 21l3.5 2.5L91 17"
+          fill="none"
+          stroke={C.paper}
+          strokeWidth={2.4}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+      <rect x={104.5} y={58} width={3} height={32} rx={1.2} fill={C.mute} />
+      <rect x={51} y={95} width={4} height={10} rx={1.2} fill={C.mute} />
+      <rect x={105} y={95} width={4} height={10} rx={1.2} fill={C.mute} />
+      <g className="i-travel" style={m({ dx: 46, t: 4.6 })}>
+        {box}
+      </g>
+      <g className="i-travel" style={m({ dx: 46, t: 4.6, d: 2.3 })}>
+        {box}
+      </g>
+      <rect x={44} y={88} width={72} height={9} rx={4.5} fill={C.ink2} />
+      {[50, 62, 74, 86, 98, 110].map((x) => (
+        <circle key={x} cx={x} cy={92.5} r={2} fill={C.mute} />
+      ))}
+      <path className="i-blink" style={m({ t: 1.2 })} d="M101 62V86" stroke={C.bad} strokeWidth={1.6} strokeDasharray="2.4 2.6" />
+      <g className="e-pop" style={m({ d: 0.2 })}>
+        <rect x={96} y={50} width={18} height={11} rx={3} fill={C.paper2} />
+        <circle cx={101} cy={55.5} r={2.8} fill={C.deep} />
+        <circle className="i-blink" style={m({ t: 1.6 })} cx={109.5} cy={55.5} r={1.7} fill={C.good} />
+      </g>
+      <g fill="none" stroke={C.main} strokeWidth={2.6} strokeLinecap="round">
+        {[5, 9.5, 14].map((r, i) => (
+          <path key={r} className="i-wave" style={m({ d: i * 0.35 })} d={wave(r)} />
+        ))}
+      </g>
+      <rect x={12} y={97} width={32} height={8} rx={2.5} fill={C.deep} />
+      <path d="M18 97 22 85h12l4 12Z" fill={C.main} />
+      <g className="i-sway" style={m({ r: 7, t: 4.6 })}>
+        <circle cx={28} cy={82} r={60} fill="none" />
+        <g fill="none" stroke={C.main} strokeLinecap="round">
+          <path d="M28 82 42 50" strokeWidth={10} />
+          <path d="M42 50 70 58" strokeWidth={8} />
+        </g>
+        <path d="M26.2 77.5 36.6 53.6" stroke="#fff" strokeOpacity={0.25} strokeWidth={2.2} strokeLinecap="round" />
+        <rect x={63} y={61} width={14} height={3.6} rx={1.5} fill={C.ink2} />
+        <rect x={63.5} y={63} width={3} height={8.5} rx={1.2} fill={C.ink2} />
+        <rect x={73.5} y={63} width={3} height={8.5} rx={1.2} fill={C.ink2} />
+        <circle cx={70} cy={58} r={4.6} fill={C.deep} />
+        <circle cx={42} cy={50} r={6.5} fill={C.deep} />
+        <circle cx={42} cy={50} r={2.4} fill={C.light} />
+      </g>
+      <circle cx={28} cy={82} r={7} fill={C.deep} />
+      <circle cx={28} cy={82} r={2.8} fill={C.light} />
+      <Sparkle x={14} y={30} size={4} d={0.6} />
+      <Sparkle x={56} y={14} size={3} d={1.5} />
+    </g>
+  );
+}

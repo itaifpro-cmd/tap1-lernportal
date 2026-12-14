@@ -42,7 +42,7 @@ Vite + React 19 + TypeScript + Tailwind 4. Daten bleiben lokal, gehostet wird au
   `CircleQuestionMark`, `Ellipsis`, `TriangleExclamationPoint`, `Image as ImageIcon`.
 - Bewegung: `motion/react`. `MotionConfig` respektiert „Bewegung reduzieren“. Im Lernmodus „Fokus“ ist
   alles sofort sichtbar (`useSettings().learnMode === 'fokus'`).
-- **Illustrationen statt Icons** für Teile, Themen, Bereiche und leere Zustände: `<Illustration name>` bzw.
+- **Illustrationen statt Icons** für Teile, Themen, Lernfelder, Bereiche und leere Zustände: `<Illustration name>` bzw.
   `<IllustrationTile>` aus `src/illustrations/`. Szenen in `scenes/*`, Eintrag in `registry.ts`, Regeln in
   `docs/INHALTE.md`. Farben nur über `C` aus `kit.tsx` (`--ill-*`, abgeleitet aus `--part`), Bewegung über
   `i-*`/`e-*` aus `illustrations.css` mit `m({...})`. Ein animiertes Element trägt kein SVG-`transform`

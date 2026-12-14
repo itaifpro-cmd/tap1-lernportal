@@ -1,4 +1,5 @@
 import type { Subtopic } from '../types';
+import { buchLink } from '../buch';
 
 // PLATZHALTER – Testinhalt (recherchiert), wird durch eigene Materialien ersetzt.
 export const lastenheftPflichtenheft: Subtopic = {
@@ -12,6 +13,7 @@ export const lastenheftPflichtenheft: Subtopic = {
     'Du kannst funktionale und nicht-funktionale Anforderungen erkennen und messbar formulieren.',
     'Du kannst den Ablauf vom Lastenheft bis zur Abnahme beschreiben.',
   ],
+  media: [buchLink(331, 'Buch: Lastenheft (ab S. 331)'), buchLink(414, 'Buch: Pflichtenheft (ab S. 414)')],
   sources: ['DIN 69901-5 (Projektmanagement – Begriffe)', 'Allgemeines Fachwissen Projektmanagement'],
   lesson: {
     slides: [
